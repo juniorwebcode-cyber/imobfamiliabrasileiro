@@ -1,5 +1,6 @@
 import type {
   InstagramAuditItem,
+  InstagramMediaItem,
   ServiceItem,
   SiteSettings,
   SocialAccountStatus,
@@ -13,8 +14,65 @@ export const OFFICIAL_PROFILE_SCREENSHOT = '/assets/aistudio/image_bfe4bb33.png'
 export const OFFICIAL_LOGO_URL =
   'https://i.postimg.cc/YCrJyFyn/Emblema-Imobiliario-Familia-Brasileiro.png';
 
+export const DEFAULT_INSTAGRAM_POSTS: InstagramMediaItem[] = [
+  {
+    id: 'ig_DgdQFwjFl2E',
+    igId: 'DgdQFwjFl2E',
+    mediaType: 'IMAGE',
+    mediaUrl: 'https://i.postimg.cc/wvgFp9PW/post1.jpg',
+    thumbnailUrl: 'https://i.postimg.cc/wvgFp9PW/post1.jpg',
+    permalink: 'https://www.instagram.com/p/DgdQFwjFl2E/?avpt=amRjcmV2ODJ4dTh0',
+    caption:
+      'Oportunidade em Itupeva e Região! Casa em condomínio fechado com acabamento impecável, estuda permuta e financiamento bancário. Fale com André Brasileiro: (11) 94224-0946.',
+    timestamp: '2026-12-03T12:00:00.000Z',
+    username: 'vemcombrasileiro',
+    childrenUrls: [],
+    featured: true,
+    visible: true,
+    origin: 'instagram_imported',
+    importedAt: '2026-12-03T12:00:00.000Z',
+    updatedAt: '2026-12-03T12:00:00.000Z',
+  },
+  {
+    id: 'ig_sec_02',
+    igId: 'ig_sec_02',
+    mediaType: 'IMAGE',
+    mediaUrl: 'https://i.postimg.cc/TwfQ6TSt/post2.jpg',
+    thumbnailUrl: 'https://i.postimg.cc/TwfQ6TSt/post2.jpg',
+    permalink: 'https://www.instagram.com/vemcombrasileiro/',
+    caption:
+      'Ambientes amplos, conforto e localização privilegiada em Itupeva e Região. Conte com a Família Brasileiro Imóveis para conquistar seu novo lar.',
+    timestamp: '2026-12-02T15:30:00.000Z',
+    username: 'vemcombrasileiro',
+    childrenUrls: [],
+    featured: true,
+    visible: true,
+    origin: 'instagram_imported',
+    importedAt: '2026-12-02T15:30:00.000Z',
+    updatedAt: '2026-12-02T15:30:00.000Z',
+  },
+  {
+    id: 'ig_sec_03',
+    igId: 'ig_sec_03',
+    mediaType: 'IMAGE',
+    mediaUrl: 'https://i.postimg.cc/Dzq5HSCp/post3.jpg',
+    thumbnailUrl: 'https://i.postimg.cc/Dzq5HSCp/post3.jpg',
+    permalink: 'https://www.instagram.com/vemcombrasileiro/',
+    caption:
+      'Qualidade de vida, segurança e as melhores oportunidades de Itupeva e Região. Quer realizar o sonho da casa própria? Vem com o Brasileiro!',
+    timestamp: '2026-12-01T10:00:00.000Z',
+    username: 'vemcombrasileiro',
+    childrenUrls: [],
+    featured: true,
+    visible: true,
+    origin: 'instagram_imported',
+    importedAt: '2026-12-01T10:00:00.000Z',
+    updatedAt: '2026-12-01T10:00:00.000Z',
+  },
+];
+
 export const INSTAGRAM_EMPTY_MESSAGE =
-  'Estamos preparando a integração com nosso Instagram. Acompanhe nossas novidades diretamente no perfil oficial.';
+  'Acompanhe nossas novidades, lançamentos e oportunidades diretamente no perfil oficial @vemcombrasileiro.';
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   id: 'site',
@@ -25,7 +83,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     'Compre seu lar com o Brasileiro. As melhores oportunidades de Itupeva e Região. Quer realizar o sonho da casa própria? Vem com o Brasileiro!',
   whatsappNumber: '(11) 94224-0946',
   whatsappUrl: OFFICIAL_WHATSAPP_URL,
-  contactEmail: '',
+  contactEmail: 'andrebrasileiro278@gmail.com',
   creci: '',
   region: 'Itupeva e Região · SP',
   heroTitle: 'Conquiste seu lar com a Família Brasileiro',

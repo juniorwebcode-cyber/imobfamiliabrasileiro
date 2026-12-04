@@ -4,8 +4,8 @@ import { CinematicIntro } from './components/CinematicIntro';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { PropertyDetailPage } from './components/PropertyDetailPage';
 import { PublicHome } from './components/PublicHome';
-import catalogPropertiesData from './data/catalogProperties.json';
 import {
+  DEFAULT_INSTAGRAM_POSTS,
   DEFAULT_SITE_SETTINGS,
   INITIAL_AUDIT_ITEMS,
   INITIAL_CONFIRMED_SERVICES,
@@ -52,10 +52,11 @@ function AppShell() {
     connectionState: INITIAL_SOCIAL_ACCOUNT.connectionState,
     lastSyncAt: INITIAL_SOCIAL_ACCOUNT.lastSyncAt,
   });
-  const [instagramMedia, setInstagramMedia] = useState<InstagramMediaItem[]>([]);
-  const [properties, setProperties] = useState<PropertyListing[]>(
-    () => catalogPropertiesData as PropertyListing[]
+  const [instagramMedia, setInstagramMedia] = useState<InstagramMediaItem[]>(
+    DEFAULT_INSTAGRAM_POSTS
   );
+  const [properties, setProperties] = useState<PropertyListing[]>([]);
+  const [catalogLoaded, setCatalogLoaded] = useState(false);
   const [services, setServices] = useState<ServiceItem[]>(INITIAL_CONFIRMED_SERVICES);
   const [galleries, setGalleries] = useState<GalleryAsset[]>([]);
   const [testimonials, setTestimonials] = useState<TestimonialItem[]>([]);
@@ -80,9 +81,13 @@ function AppShell() {
 
   const loadPublicData = useCallback(async () => {
     try {
-      const res = await fetch('/api/public/bootstrap');
-      if (res.ok) {
-        const data = (await res.json()) as PublicBootstrapResponse;
+      const [bootstrapRes, staticCatalogModule] = await Promise.all([
+        fetch('/api/public/bootstrap').catch(() => null),
+        import('./data/catalogProperties.json').catch(() => null),
+      ]);
+
+      if (bootstrapRes && bootstrapRes.ok) {
+        const data = (await bootstrapRes.json()) as PublicBootstrapResponse;
         setSettings(data.settings);
         setAuditItems(data.auditItems);
         setSocialAccount(data.socialAccount);
@@ -91,6 +96,8 @@ function AppShell() {
         setServices(data.services);
         setGalleries(data.galleries);
         setTestimonials(data.testimonials);
+      } else if (staticCatalogModule?.default) {
+        setProperties(staticCatalogModule.default as PropertyListing[]);
       }
 
       // Optionally enrich from Firestore public published collections if populated
@@ -117,7 +124,17 @@ function AppShell() {
         });
       }
     } catch {
-      // Keep verified initial data on transient offline error
+      // Fall back to static catalog chunk if network fails
+      try {
+        const fallback = await import('./data/catalogProperties.json');
+        if (fallback?.default) {
+          setProperties(fallback.default as PropertyListing[]);
+        }
+      } catch {
+        // Keep current state
+      }
+    } finally {
+      setCatalogLoaded(true);
     }
   }, []);
 
@@ -226,7 +243,14 @@ function AppShell() {
 
   return (
     <>
-      {activeProperty ? (
+      {activePropertySlug && !catalogLoaded && !activeProperty ? (
+        <div className="min-h-screen bg-[#0A0B0E] text-[#FAF9F6] flex flex-col items-center justify-center p-6 text-center gap-3">
+          <div className="w-8 h-8 rounded-full border-2 border-[#C8A24B] border-t-transparent animate-spin" />
+          <p className="text-xs tracking-[0.2em] uppercase text-[#DFB960]">
+            Carregando detalhes do imóvel...
+          </p>
+        </div>
+      ) : activeProperty ? (
         <PropertyDetailPage
           property={activeProperty}
           allProperties={properties}

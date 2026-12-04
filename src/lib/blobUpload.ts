@@ -95,7 +95,31 @@ export async function uploadFileToVercelBlob(
       throw new Error('Sessão expirada. Faça login novamente para enviar arquivos.');
     }
 
-    // 2) Fallback path: Server-proxied Vercel Blob put() for files up to 8MB
+    // 2) Check server blob configuration before falling back or failing large files
+    try {
+      const statusRes = await fetch('/api/blob/status', {
+        headers: { Authorization: `Bearer ${opts.token}` },
+      });
+      if (statusRes.ok) {
+        const statusJson = (await statusRes.json()) as { configured?: boolean; message?: string };
+        if (statusJson.configured === false) {
+          throw new Error(
+            statusJson.message ||
+              'Conecte o Vercel Blob Storage ao projeto (BLOB_READ_WRITE_TOKEN) para ativar envios do dispositivo.'
+          );
+        }
+      }
+    } catch (statusErr) {
+      if (
+        statusErr instanceof Error &&
+        (statusErr.message.includes('BLOB_READ_WRITE_TOKEN') ||
+          statusErr.message.includes('Conecte o Vercel Blob'))
+      ) {
+        throw statusErr;
+      }
+    }
+
+    // 3) Fallback path: Server-proxied Vercel Blob put() for files up to 8MB
     if (file.size > 8 * 1024 * 1024) {
       throw new Error(msg || 'Falha ao enviar arquivo grande diretamente para o Vercel Blob.');
     }
@@ -129,7 +153,7 @@ export async function uploadFileToVercelBlob(
 
   opts.onProgress?.(100);
 
-  if (opts.registerInGallery !== false && uploadedUrl) {
+  if (opts.registerInGallery === true && uploadedUrl) {
     try {
       await fetch('/api/admin/galleries', {
         method: 'POST',

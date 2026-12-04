@@ -4,33 +4,38 @@ import {
   Building2,
   Check,
   CheckCircle2,
+  Clock,
   Copy,
   ExternalLink,
   Eye,
   EyeOff,
   FileText,
-  Image as ImageIcon,
+  Globe,
   Instagram,
   LayoutDashboard,
   LogOut,
+  Megaphone,
   MessageSquareQuote,
   Pencil,
+  Phone,
   Plus,
+  Radio,
   RefreshCw,
+  Search,
   Settings,
-  Sparkles,
+  ShieldCheck,
   Star,
   Trash2,
   Users,
+  Zap,
 } from 'lucide-react';
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { OFFICIAL_INSTAGRAM_URL } from '../data/verifiedAudit';
 import { saveSettingsToFirestore, signOutFirebase } from '../lib/firebase';
 import {
   VALIDATION_LIMITS,
   type AiDraftItem,
   type AuditLogEntry,
-  type GalleryAsset,
   type InstagramAuditItem,
   type InstagramMediaItem,
   type InstagramSyncLog,
@@ -55,7 +60,6 @@ interface AdminDashboardData {
   instagramSyncLogs: InstagramSyncLog[];
   properties: PropertyListing[];
   services: ServiceItem[];
-  galleries: GalleryAsset[];
   testimonials: TestimonialItem[];
   leads: LeadSubmission[];
   aiDrafts: AiDraftItem[];
@@ -68,7 +72,6 @@ type AdminTab =
   | 'instagram'
   | 'properties'
   | 'institutional'
-  | 'media'
   | 'leads'
   | 'testimonials'
   | 'ai'
@@ -120,13 +123,19 @@ export default function AdminPanel({
   const [srvTitle, setSrvTitle] = useState('');
   const [srvSummary, setSrvSummary] = useState('');
 
-  // Gallery / Vercel Blob form
-  const [mediaTitle, setMediaTitle] = useState('');
-  const [mediaCategory, setMediaCategory] = useState('Imóveis');
-  const [mediaFilterCategory, setMediaFilterCategory] = useState('Todos');
-  const [mediaUrl, setMediaUrl] = useState('');
-  const [mediaType, setMediaType] = useState<'image' | 'video'>('image');
-  const [copiedBlobUrl, setCopiedBlobUrl] = useState<string | null>(null);
+  // Leads CRM & Real-Time Capture states
+  const [leadSearch, setLeadSearch] = useState('');
+  const [leadStatusFilter, setLeadStatusFilter] = useState<'all' | LeadSubmission['status']>('all');
+  const [leadOriginFilter, setLeadOriginFilter] = useState<'all' | LeadSubmission['origin']>('all');
+  const [copiedLeadId, setCopiedLeadId] = useState<string | null>(null);
+  const [showManualLeadForm, setShowManualLeadForm] = useState(false);
+  const [newLeadName, setNewLeadName] = useState('');
+  const [newLeadPhone, setNewLeadPhone] = useState('');
+  const [newLeadEmail, setNewLeadEmail] = useState('');
+  const [newLeadInterest, setNewLeadInterest] = useState('');
+  const [newLeadMessage, setNewLeadMessage] = useState('');
+  const [newLeadLgpd, setNewLeadLgpd] = useState(true);
+  const [savingNewLead, setSavingNewLead] = useState(false);
 
   // Testimonial form
   const [testAuthor, setTestAuthor] = useState('');
@@ -140,8 +149,43 @@ export default function AdminPanel({
   const [aiPrompt, setAiPrompt] = useState('');
   const [generatingAi, setGeneratingAi] = useState(false);
 
-  // Instagram sync state
+  // Instagram sync & Blob diagnostic states
   const [syncingIg, setSyncingIg] = useState(false);
+  const [checkingBlob, setCheckingBlob] = useState(false);
+  const [blobStatusNote, setBlobStatusNote] = useState<string | null>(null);
+
+  const deferredPropSearch = useDeferredValue(propSearch);
+  const deferredLeadSearch = useDeferredValue(leadSearch);
+
+  const filteredAdminProperties = useMemo(() => {
+    const list = data?.properties || [];
+    const q = deferredPropSearch.trim().toLowerCase();
+    return list.filter((p) => {
+      if (propTypeFilter !== 'all' && p.propertyType !== propTypeFilter) return false;
+      if (propStatusFilter === 'published' && !p.published) return false;
+      if (propStatusFilter === 'hidden' && p.published) return false;
+      if (propStatusFilter === 'featured' && !p.featured) return false;
+      if (q) {
+        const hay = `${p.code || ''} ${p.title} ${p.city} ${p.neighborhood} ${p.priceLabel}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [data?.properties, deferredPropSearch, propTypeFilter, propStatusFilter]);
+
+  const filteredLeads = useMemo(() => {
+    const list = data?.leads || [];
+    const q = deferredLeadSearch.trim().toLowerCase();
+    return list.filter((l) => {
+      if (leadStatusFilter !== 'all' && l.status !== leadStatusFilter) return false;
+      if (leadOriginFilter !== 'all' && l.origin !== leadOriginFilter) return false;
+      if (q) {
+        const hay = `${l.name} ${l.phone} ${l.email} ${l.interest} ${l.message}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [data?.leads, deferredLeadSearch, leadStatusFilter, leadOriginFilter]);
 
   const authHeaders = useCallback(
     () => ({
@@ -354,78 +398,6 @@ export default function AdminPanel({
     onPublicDataChanged();
   };
 
-  const handleAddGalleryUrl = async (e: FormEvent) => {
-    e.preventDefault();
-    const res = await fetch('/api/admin/galleries', {
-      method: 'POST',
-      headers: authHeaders(),
-      body: JSON.stringify({
-        title: mediaTitle,
-        category: mediaCategory,
-        mediaType,
-        url: mediaUrl,
-        origin: 'manual',
-      }),
-    });
-    const json = (await res.json()) as { ok?: boolean; message?: string };
-    if (!res.ok || !json.ok) {
-      setBanner({ type: 'error', text: json.message || 'Erro ao adicionar mídia.' });
-      return;
-    }
-    setMediaTitle('');
-    setMediaUrl('');
-    setBanner({ type: 'success', text: 'Mídia adicionada à galeria.' });
-    await fetchDashboard();
-    onPublicDataChanged();
-  };
-
-  const handleDeleteGallery = async (asset: GalleryAsset) => {
-    if (asset.url.includes('.blob.vercel-storage.com')) {
-      try {
-        await fetch('/api/blob/delete', {
-          method: 'POST',
-          headers: authHeaders(),
-          body: JSON.stringify({ url: asset.url }),
-        });
-      } catch {
-        // Proceed removing gallery reference even if blob cleanup skips
-      }
-    }
-    await fetch(`/api/admin/galleries/${asset.id}`, {
-      method: 'DELETE',
-      headers: authHeaders(),
-    });
-    setBanner({ type: 'success', text: 'Mídia removida do acervo.' });
-    await fetchDashboard();
-    onPublicDataChanged();
-  };
-
-  const handleCopyBlobUrl = async (url: string) => {
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopiedBlobUrl(url);
-      setTimeout(() => setCopiedBlobUrl(null), 2000);
-    } catch {
-      // Ignore clipboard fallback
-    }
-  };
-
-  const handleUseAssetAsHero = async (url: string) => {
-    if (!settingsForm) return;
-    const nextSettings = { ...settingsForm, heroImageUrl: url };
-    setSettingsForm(nextSettings);
-    const res = await fetch('/api/admin/settings', {
-      method: 'PUT',
-      headers: authHeaders(),
-      body: JSON.stringify(nextSettings),
-    });
-    if (res.ok) {
-      setBanner({ type: 'success', text: 'Imagem principal do Hero atualizada com arquivo Vercel Blob.' });
-      await fetchDashboard();
-      onPublicDataChanged();
-    }
-  };
-
   const handleAddTestimonial = async (e: FormEvent) => {
     e.preventDefault();
     setBanner(null);
@@ -479,6 +451,67 @@ export default function AdminPanel({
     await fetchDashboard();
   };
 
+  const handleCopyLeadPhone = async (leadId: string, phone: string) => {
+    try {
+      await navigator.clipboard.writeText(phone);
+      setCopiedLeadId(leadId);
+      setTimeout(() => setCopiedLeadId(null), 2000);
+    } catch {
+      // Ignore clipboard fallback
+    }
+  };
+
+  const handleCreateManualLead = async (e: FormEvent) => {
+    e.preventDefault();
+    setSavingNewLead(true);
+    setBanner(null);
+    try {
+      const res = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: newLeadName,
+          phone: newLeadPhone,
+          email: newLeadEmail,
+          interest: newLeadInterest,
+          message: newLeadMessage,
+          propertyId: '',
+          lgpdConsent: newLeadLgpd,
+          origin: 'public_form',
+        }),
+      });
+      const json = (await res.json()) as { ok?: boolean; message?: string };
+      if (!res.ok || !json.ok) {
+        throw new Error(json.message || 'Não foi possível registrar o contato.');
+      }
+      setNewLeadName('');
+      setNewLeadPhone('');
+      setNewLeadEmail('');
+      setNewLeadInterest('');
+      setNewLeadMessage('');
+      setNewLeadLgpd(true);
+      setShowManualLeadForm(false);
+      setBanner({ type: 'success', text: 'Lead registrado na fila de atendimento.' });
+      await fetchDashboard();
+    } catch (err) {
+      setBanner({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Erro ao registrar contato.',
+      });
+    } finally {
+      setSavingNewLead(false);
+    }
+  };
+
+  const buildLeadWhatsappUrl = (lead: LeadSubmission) => {
+    const digits = lead.phone.replace(/\D/g, '');
+    const normalized = digits.startsWith('55') ? digits : digits.length >= 10 ? `55${digits}` : digits;
+    const text = encodeURIComponent(
+      `Olá ${lead.name}, tudo bem? Recebemos seu interesse em "${lead.interest}" pela Vem Com Brasileiro — Família Brasileiro Imóveis. Como podemos ajudar?`
+    );
+    return `https://wa.me/${normalized}?text=${text}`;
+  };
+
   const handleGenerateAiDraft = async (e: FormEvent) => {
     e.preventDefault();
     setGeneratingAi(true);
@@ -515,13 +548,39 @@ export default function AdminPanel({
     await fetchDashboard();
   };
 
+  const handleCheckBlobStatus = async () => {
+    setCheckingBlob(true);
+    setBlobStatusNote(null);
+    try {
+      const res = await fetch('/api/blob/status', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const json = (await res.json()) as {
+        configured?: boolean;
+        reachable?: boolean;
+        storeId?: string | null;
+        message?: string;
+      };
+      setBlobStatusNote(
+        json.message ||
+          (json.reachable
+            ? 'Vercel Blob conectado e operante.'
+            : 'Storage Vercel Blob aguardando conexão.')
+      );
+      await fetchDashboard();
+    } catch {
+      setBlobStatusNote('Não foi possível consultar o status do Storage neste momento.');
+    } finally {
+      setCheckingBlob(false);
+    }
+  };
+
   const navItems: Array<{ id: AdminTab; label: string; icon: typeof LayoutDashboard }> = [
     { id: 'overview', label: 'Visão Geral & Auditoria', icon: LayoutDashboard },
     { id: 'instagram', label: 'Instagram Oficial', icon: Instagram },
     { id: 'properties', label: 'Imóveis & Oportunidades', icon: Building2 },
     { id: 'institutional', label: 'Textos & Serviços', icon: Settings },
-    { id: 'media', label: 'Galeria & Vercel Blob', icon: ImageIcon },
-    { id: 'leads', label: 'Leads & Contatos', icon: Users },
+    { id: 'leads', label: 'Leads & Captação 15s', icon: Users },
     { id: 'testimonials', label: 'Depoimentos Autorizados', icon: MessageSquareQuote },
     { id: 'ai', label: 'Assistente IA (Rascunhos)', icon: Bot },
     { id: 'diagnostics', label: 'SEO, Logs & Vercel', icon: Activity },
@@ -650,14 +709,12 @@ export default function AdminPanel({
                   </p>
                 </div>
                 <div className="bg-white border border-neutral-200 rounded-2xl p-5">
-                  <p className="text-xs text-neutral-500">Acervo Vercel Blob</p>
+                  <p className="text-xs text-neutral-500">Captação Automática</p>
                   <p className="mt-2 text-2xl font-bold tabular-nums text-[#0A0B0E]">
-                    {data.galleries.length}
+                    SLA 15s
                   </p>
-                  <p className="mt-1 text-[11px] text-neutral-500">
-                    {data.diagnostics.vercelBlobConfigured
-                      ? 'Storage Vercel Blob ativo'
-                      : 'Aguardando BLOB_READ_WRITE_TOKEN'}
+                  <p className="mt-1 text-[11px] text-amber-700 font-medium">
+                    Aguardando domínio principal · Google & Meta Ads
                   </p>
                 </div>
                 <div className="bg-white border border-neutral-200 rounded-2xl p-5">
@@ -685,7 +742,7 @@ export default function AdminPanel({
                 <div>
                   <p className="text-xs text-[#DFB960] font-semibold">Central de Operações</p>
                   <h2 className="font-display text-2xl font-bold mt-0.5">
-                    Gerencie imóveis completos, fotos no Vercel Blob e atendimento
+                    Gerencie imóveis completos, captação de leads em 15s e atendimento
                   </h2>
                 </div>
                 <div className="flex flex-wrap gap-2.5">
@@ -703,11 +760,11 @@ export default function AdminPanel({
                   </button>
                   <button
                     type="button"
-                    onClick={() => setTab('media')}
+                    onClick={() => setTab('leads')}
                     className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-white/25 text-white text-xs font-semibold hover:bg-white/10 transition-colors"
                   >
-                    <ImageIcon className="w-3.5 h-3.5 text-[#DFB960]" />
-                    Subir mídia Vercel Blob
+                    <Zap className="w-3.5 h-3.5 text-[#DFB960]" />
+                    Leads & Captação 15s
                   </button>
                 </div>
               </div>
@@ -959,7 +1016,7 @@ export default function AdminPanel({
                     Estúdio de Imóveis & Álbuns
                   </h2>
                   <p className="text-xs text-neutral-600 mt-0.5">
-                    Cadastre novos imóveis completos ou edite ficha técnica, memorial, destaques e álbum via Vercel Blob.
+                    Cadastre novos imóveis completos ou edite ficha técnica, memorial, destaques e álbum de fotos.
                   </p>
                 </div>
                 <button
@@ -989,7 +1046,6 @@ export default function AdminPanel({
                 <AdminPropertyStudio
                   token={token}
                   editingProperty={editingProperty}
-                  galleries={data.galleries}
                   blobConfigured={data.diagnostics.vercelBlobConfigured}
                   onCancelEdit={() => {
                     setEditingProperty(null);
@@ -1007,18 +1063,7 @@ export default function AdminPanel({
               )}
 
               {(() => {
-                const q = propSearch.trim().toLowerCase();
-                const filtered = data.properties.filter((p) => {
-                  if (propTypeFilter !== 'all' && p.propertyType !== propTypeFilter) return false;
-                  if (propStatusFilter === 'published' && !p.published) return false;
-                  if (propStatusFilter === 'hidden' && p.published) return false;
-                  if (propStatusFilter === 'featured' && !p.featured) return false;
-                  if (q) {
-                    const hay = `${p.code || ''} ${p.title} ${p.city} ${p.neighborhood} ${p.priceLabel}`.toLowerCase();
-                    if (!hay.includes(q)) return false;
-                  }
-                  return true;
-                });
+                const filtered = filteredAdminProperties;
                 const pageSize = 20;
                 const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
                 const safePage = Math.min(propPage, totalPages);
@@ -1328,7 +1373,7 @@ export default function AdminPanel({
 
                 <div className="p-4 rounded-2xl bg-[#F8F6F1] border border-neutral-200 space-y-3">
                   <label className="text-xs font-semibold text-[#0A0B0E] block">
-                    Imagem Principal / Fallback do Hero (Upload Vercel Blob)
+                    Imagem Principal / Capa do Hero (URL direta HTTPS)
                   </label>
                   <div className="grid sm:grid-cols-12 gap-4 items-center">
                     <div className="sm:col-span-4 aspect-video rounded-xl overflow-hidden border border-neutral-300 bg-neutral-200">
@@ -1345,13 +1390,12 @@ export default function AdminPanel({
                       <VercelBlobDropzone
                         token={token}
                         category="institucional/hero"
-                        galleryCategoryLabel="Institucional"
-                        titlePrefix="Hero Principal"
                         multiple={false}
                         compact
+                        registerInGallery={false}
                         blobConfigured={data.diagnostics.vercelBlobConfigured}
                         buttonLabel="Enviar imagem do Hero"
-                        helperText="Suba uma foto direta do seu computador ou celular para atualizar o Hero via Vercel Blob."
+                        helperText="Envie direto do dispositivo via Vercel Blob ou cole a URL abaixo."
                         onUploaded={(results) => {
                           if (results[0]?.url) {
                             setSettingsForm({ ...settingsForm, heroImageUrl: results[0].url });
@@ -1362,6 +1406,18 @@ export default function AdminPanel({
                           }
                         }}
                       />
+                      <input
+                        type="url"
+                        value={settingsForm.heroImageUrl}
+                        onChange={(e) =>
+                          setSettingsForm({ ...settingsForm, heroImageUrl: e.target.value })
+                        }
+                        placeholder="https://..."
+                        className="w-full px-3.5 py-2 text-sm border border-neutral-300 rounded-xl bg-white"
+                      />
+                      <p className="text-[11px] text-neutral-500">
+                        Clique em &ldquo;Salvar configurações&rdquo; para publicar a capa atualizada no site.
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -1422,236 +1478,416 @@ export default function AdminPanel({
             </div>
           )}
 
-          {/* TAB: MEDIA & VERCEL BLOB */}
-          {tab === 'media' && (
+          {/* TAB: LEADS & REAL-TIME CAPTURE */}
+          {tab === 'leads' && (
             <div className="space-y-6">
-              <div className="bg-white border border-neutral-200 rounded-2xl p-6 space-y-5">
-                <div>
-                  <h2 className="font-display text-2xl font-bold text-[#0A0B0E]">
-                    Armazenamento Próprio — Vercel Blob & Acervo Central
-                  </h2>
-                  <p className="text-xs text-neutral-600 mt-1">
-                    Todas as fotos e vídeos enviados pelo seu dispositivo ficam salvos no Vercel Blob Storage
-                    e podem ser reutilizados no Hero, nos imóveis ou na galeria.
-                  </p>
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <input
-                    value={mediaTitle}
-                    onChange={(e) => setMediaTitle(e.target.value)}
-                    placeholder="Prefixo/Título das mídias (opcional)"
-                    className="px-3.5 py-2 text-sm border border-neutral-300 rounded-xl"
-                  />
-                  <select
-                    value={mediaCategory}
-                    onChange={(e) => setMediaCategory(e.target.value)}
-                    className="px-3.5 py-2 text-sm border border-neutral-300 rounded-xl bg-white"
-                  >
-                    <option value="Imóveis">Imóveis</option>
-                    <option value="Condomínios">Condomínios</option>
-                    <option value="Institucional">Institucional</option>
-                  </select>
-                </div>
-
-                <VercelBlobDropzone
-                  token={token}
-                  category={mediaCategory.toLowerCase()}
-                  galleryCategoryLabel={mediaCategory}
-                  titlePrefix={mediaTitle.trim() || undefined}
-                  accept="image/jpeg,image/png,image/webp,image/avif,image/gif,video/mp4,video/webm,video/quicktime"
-                  multiple={true}
-                  blobConfigured={data.diagnostics.vercelBlobConfigured}
-                  buttonLabel="Subir fotos e vídeos do dispositivo"
-                  helperText="Suporta envio múltiplo (JPG, PNG, WEBP, AVIF, MP4, WEBM, MOV — até 50 MB por arquivo direto no Vercel Blob)."
-                  onUploaded={async (results) => {
-                    setMediaTitle('');
-                    setBanner({
-                      type: 'success',
-                      text: `${results.length} ${
-                        results.length === 1 ? 'arquivo enviado' : 'arquivos enviados'
-                      } para o Vercel Blob Storage.`,
-                    });
-                    await fetchDashboard();
-                    onPublicDataChanged();
-                  }}
-                />
-
-                <form onSubmit={handleAddGalleryUrl} className="grid sm:grid-cols-4 gap-3 pt-2 border-t border-neutral-100">
-                  <input
-                    required
-                    value={mediaUrl}
-                    onChange={(e) => setMediaUrl(e.target.value)}
-                    placeholder="Ou informe URL HTTPS autorizada"
-                    className="sm:col-span-2 px-3.5 py-2 text-sm border border-neutral-300 rounded-xl"
-                  />
-                  <select
-                    value={mediaType}
-                    onChange={(e) => setMediaType(e.target.value as 'image' | 'video')}
-                    className="px-3.5 py-2 text-sm border border-neutral-300 rounded-xl bg-white"
-                  >
-                    <option value="image">Imagem</option>
-                    <option value="video">Vídeo</option>
-                  </select>
-                  <button
-                    type="submit"
-                    className="px-4 py-2 rounded-full border border-[#0A0B0E] text-xs font-semibold text-[#0A0B0E] hover:bg-[#0A0B0E] hover:text-white transition-colors"
-                  >
-                    Adicionar URL
-                  </button>
-                </form>
-              </div>
-
-              <div className="bg-white border border-neutral-200 rounded-2xl p-6 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <h3 className="text-base font-semibold text-[#0A0B0E] tabular-nums">
-                    Acervo Vercel Blob ({data.galleries.length})
-                  </h3>
-                  <div className="flex flex-wrap gap-1.5">
-                    {['Todos', 'Imóveis', 'Condomínios', 'Institucional'].map((cat) => (
-                      <button
-                        key={cat}
-                        type="button"
-                        onClick={() => setMediaFilterCategory(cat)}
-                        className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
-                          mediaFilterCategory === cat
-                            ? 'bg-[#0A0B0E] text-white'
-                            : 'bg-[#F8F6F1] text-neutral-600 hover:text-[#0A0B0E]'
-                        }`}
-                      >
-                        {cat}
-                      </button>
-                    ))}
+              {/* Top Domain Activation & 15s Capture Readiness Header */}
+              <div className="bg-[#0A0B0E] text-white rounded-2xl p-6 border border-neutral-800 space-y-5">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                  <div className="space-y-2">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-[#DFB960] text-[11px] font-semibold">
+                      <Radio className="w-3.5 h-3.5 animate-pulse" />
+                      Aguardando ativação do domínio principal · SLA 15 segundos
+                    </div>
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+                      Central de Leads & Captação Automática em Tempo Real
+                    </h2>
+                    <p className="text-xs sm:text-sm text-neutral-300 max-w-3xl leading-relaxed">
+                      Motor de recebimento, qualificação e distribuição configurado para capturar leads qualificados via{' '}
+                      <strong className="text-white">Google, Meta Ads e Google Ads</strong> em até{' '}
+                      <strong className="text-[#DFB960]">15 segundos</strong> após o apontamento e ativação do domínio principal.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setShowManualLeadForm((prev) => !prev)}
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#C8A24B] text-[#0A0B0E] text-xs font-bold hover:bg-[#DFB960] transition-colors"
+                    >
+                      <Plus className="w-4 h-4" />
+                      {showManualLeadForm ? 'Fechar cadastro' : 'Registrar contato manual'}
+                    </button>
                   </div>
                 </div>
 
-                {(() => {
-                  const list =
-                    mediaFilterCategory === 'Todos'
-                      ? data.galleries
-                      : data.galleries.filter((g) => g.category === mediaFilterCategory);
-                  return list.length === 0 ? (
-                    <p className="text-xs text-neutral-500">Nenhuma mídia nesta categoria ainda.</p>
-                  ) : (
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                      {list.map((g) => (
-                        <div key={g.id} className="border border-neutral-200 rounded-2xl overflow-hidden flex flex-col justify-between">
-                          <div>
-                            <div className="aspect-video bg-neutral-100">
-                              {g.mediaType === 'video' ? (
-                                <video controls className="w-full h-full object-cover" src={g.url} />
-                              ) : (
-                                <img src={g.url} alt={g.title} className="w-full h-full object-cover" />
+                {/* 4 Channel Readiness Matrix */}
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+                  <div className="rounded-xl bg-white/[0.04] border border-white/10 p-4 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-white">
+                        <Globe className="w-3.5 h-3.5 text-[#DFB960]" />
+                        Domínio Principal
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-[#DFB960] text-[10px] font-semibold">
+                        Aguardando subida
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-neutral-400 leading-relaxed">
+                      Aguardando ativação DNS/SSL para liberar recebimento contínuo e atribuição automática de origem.
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl bg-white/[0.04] border border-white/10 p-4 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-white">
+                        <Search className="w-3.5 h-3.5 text-emerald-400" />
+                        Google & Perfil Empresa
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">
+                        Receptor pronto
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-neutral-400 leading-relaxed">
+                      Auto-captação de pesquisas orgânicas em Itupeva e região vinculada às fichas dos imóveis.
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl bg-white/[0.04] border border-white/10 p-4 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-white">
+                        <Megaphone className="w-3.5 h-3.5 text-emerald-400" />
+                        Meta Ads (IG & FB)
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">
+                        Lead Ads armado
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-neutral-400 leading-relaxed">
+                      Sincronização direta com formulários instantâneos do Instagram, Facebook e cliques no WhatsApp.
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl bg-white/[0.04] border border-white/10 p-4 space-y-1.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-white">
+                        <Zap className="w-3.5 h-3.5 text-[#DFB960]" />
+                        Google Ads · SLA 15s
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-[#DFB960] text-[10px] font-semibold">
+                        Tempo real · 15s
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-neutral-400 leading-relaxed">
+                      Qualificação automática por imóvel, faixa de valor e entrega imediata em até 15 segundos.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Manual Lead Form */}
+              {showManualLeadForm && (
+                <form
+                  onSubmit={handleCreateManualLead}
+                  className="bg-white border border-neutral-200 rounded-2xl p-6 space-y-4"
+                >
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-base font-semibold text-[#0A0B0E]">
+                      Registrar Novo Lead / Atendimento Direto
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => setShowManualLeadForm(false)}
+                      className="text-xs text-neutral-500 hover:text-[#0A0B0E]"
+                    >
+                      Cancelar
+                    </button>
+                  </div>
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <input
+                      required
+                      value={newLeadName}
+                      onChange={(e) => setNewLeadName(e.target.value)}
+                      placeholder="Nome completo *"
+                      className="px-3.5 py-2 text-sm border border-neutral-300 rounded-xl"
+                    />
+                    <input
+                      required
+                      value={newLeadPhone}
+                      onChange={(e) => setNewLeadPhone(e.target.value)}
+                      placeholder="WhatsApp / Telefone *"
+                      className="px-3.5 py-2 text-sm border border-neutral-300 rounded-xl"
+                    />
+                    <input
+                      type="email"
+                      value={newLeadEmail}
+                      onChange={(e) => setNewLeadEmail(e.target.value)}
+                      placeholder="E-mail (opcional)"
+                      className="px-3.5 py-2 text-sm border border-neutral-300 rounded-xl"
+                    />
+                    <input
+                      required
+                      value={newLeadInterest}
+                      onChange={(e) => setNewLeadInterest(e.target.value)}
+                      placeholder="Interesse / Código do imóvel *"
+                      className="px-3.5 py-2 text-sm border border-neutral-300 rounded-xl"
+                    />
+                  </div>
+                  <textarea
+                    rows={2}
+                    value={newLeadMessage}
+                    onChange={(e) => setNewLeadMessage(e.target.value)}
+                    placeholder="Detalhes do atendimento, região desejada ou observações..."
+                    className="w-full px-3.5 py-2 text-sm border border-neutral-300 rounded-xl"
+                  />
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <label className="flex items-center gap-2 text-xs text-neutral-700">
+                      <input
+                        type="checkbox"
+                        checked={newLeadLgpd}
+                        onChange={(e) => setNewLeadLgpd(e.target.checked)}
+                      />
+                      Contato autorizado para atendimento comercial (LGPD).
+                    </label>
+                    <button
+                      type="submit"
+                      disabled={savingNewLead}
+                      className="px-5 py-2.5 rounded-full bg-[#0A0B0E] text-white text-xs font-semibold hover:bg-neutral-800 disabled:opacity-60"
+                    >
+                      {savingNewLead ? 'Registrando...' : 'Salvar na fila de atendimento'}
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {/* Lead Pipeline KPIs */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="bg-white border border-neutral-200 rounded-2xl p-4">
+                  <p className="text-xs text-neutral-500">Total na Fila</p>
+                  <p className="mt-1.5 text-2xl font-bold tabular-nums text-[#0A0B0E]">
+                    {data.leads.length}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-neutral-500">Contatos consolidados</p>
+                </div>
+                <div className="bg-white border border-neutral-200 rounded-2xl p-4">
+                  <p className="text-xs text-neutral-500">Novos (Aguardando)</p>
+                  <p className="mt-1.5 text-2xl font-bold tabular-nums text-amber-700">
+                    {data.leads.filter((l) => l.status === 'new').length}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-neutral-500">Prioridade de retorno 15s</p>
+                </div>
+                <div className="bg-white border border-neutral-200 rounded-2xl p-4">
+                  <p className="text-xs text-neutral-500">Em Atendimento</p>
+                  <p className="mt-1.5 text-2xl font-bold tabular-nums text-sky-700">
+                    {data.leads.filter((l) => l.status === 'contacted').length}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-neutral-500">Conversas iniciadas</p>
+                </div>
+                <div className="bg-white border border-neutral-200 rounded-2xl p-4">
+                  <p className="text-xs text-neutral-500">Qualificados</p>
+                  <p className="mt-1.5 text-2xl font-bold tabular-nums text-emerald-700">
+                    {data.leads.filter((l) => l.status === 'qualified').length}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-neutral-500">Prontos para visita / proposta</p>
+                </div>
+              </div>
+
+              {/* Filter Toolbar & Lead Queue */}
+              <div className="bg-white border border-neutral-200 rounded-2xl p-6 space-y-5">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-base font-semibold text-[#0A0B0E] tabular-nums">
+                      Fila de Contatos & Oportunidades ({filteredLeads.length} de {data.leads.length})
+                    </h3>
+                    <p className="text-xs text-neutral-500">
+                      Leads do formulário do site, cliques no WhatsApp e futuras captações automáticas pós-domínio.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="relative">
+                      <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                      <input
+                        value={leadSearch}
+                        onChange={(e) => setLeadSearch(e.target.value)}
+                        placeholder="Buscar nome, telefone ou imóvel..."
+                        className="pl-8 pr-3 py-1.5 text-xs border border-neutral-300 rounded-full w-60"
+                      />
+                    </div>
+                    <select
+                      value={leadOriginFilter}
+                      onChange={(e) =>
+                        setLeadOriginFilter(e.target.value as 'all' | LeadSubmission['origin'])
+                      }
+                      className="px-3 py-1.5 text-xs border border-neutral-300 rounded-full bg-white"
+                    >
+                      <option value="all">Todas as origens</option>
+                      <option value="public_form">Formulário / Captação Web</option>
+                      <option value="whatsapp_intent">Intenção WhatsApp</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Status Filter Pills */}
+                <div className="flex flex-wrap gap-1.5 border-b border-neutral-100 pb-4">
+                  {(
+                    [
+                      { id: 'all', label: 'Todos' },
+                      { id: 'new', label: 'Novos' },
+                      { id: 'contacted', label: 'Contatados' },
+                      { id: 'qualified', label: 'Qualificados' },
+                      { id: 'archived', label: 'Arquivados' },
+                    ] as const
+                  ).map((st) => (
+                    <button
+                      key={st.id}
+                      type="button"
+                      onClick={() => setLeadStatusFilter(st.id)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                        leadStatusFilter === st.id
+                          ? 'bg-[#0A0B0E] text-white'
+                          : 'bg-[#F8F6F1] text-neutral-600 hover:text-[#0A0B0E]'
+                      }`}
+                    >
+                      {st.label}
+                    </button>
+                  ))}
+                </div>
+
+                {filteredLeads.length === 0 ? (
+                  <div className="rounded-2xl bg-[#F8F6F1] border border-neutral-200 p-8 text-center space-y-2.5">
+                    <div className="w-11 h-11 rounded-full bg-[#0A0B0E] text-[#DFB960] flex items-center justify-center mx-auto">
+                      <Clock className="w-5 h-5" />
+                    </div>
+                    <p className="text-sm font-semibold text-[#0A0B0E]">
+                      {data.leads.length === 0
+                        ? 'Receptor ativo — aguardando ativação do domínio principal'
+                        : 'Nenhum contato encontrado com os filtros aplicados'}
+                    </p>
+                    <p className="text-xs text-neutral-600 max-w-xl mx-auto leading-relaxed">
+                      {data.leads.length === 0
+                        ? 'Assim que o domínio principal entrar no ar e as campanhas de Google, Meta Ads e Google Ads forem vinculadas, os leads qualificados serão entregues aqui automaticamente em até 15 segundos.'
+                        : 'Limpe a busca ou altere o filtro de status para visualizar todos os contatos.'}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {filteredLeads.map((lead) => {
+                      const statusMeta: Record<
+                        LeadSubmission['status'],
+                        { label: string; cls: string }
+                      > = {
+                        new: {
+                          label: 'Novo',
+                          cls: 'bg-amber-50 text-amber-800 border-amber-200',
+                        },
+                        contacted: {
+                          label: 'Em atendimento',
+                          cls: 'bg-sky-50 text-sky-800 border-sky-200',
+                        },
+                        qualified: {
+                          label: 'Qualificado',
+                          cls: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+                        },
+                        archived: {
+                          label: 'Arquivado',
+                          cls: 'bg-neutral-100 text-neutral-600 border-neutral-200',
+                        },
+                      };
+                      const badge = statusMeta[lead.status];
+
+                      return (
+                        <div
+                          key={lead.id}
+                          className="p-4 sm:p-5 rounded-2xl border border-neutral-200 hover:border-neutral-300 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                        >
+                          <div className="space-y-2 min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <p className="text-sm font-bold text-[#0A0B0E]">{lead.name}</p>
+                              <span
+                                className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badge.cls}`}
+                              >
+                                {badge.label}
+                              </span>
+                              <span className="px-2.5 py-0.5 rounded-full text-[11px] bg-[#F8F6F1] text-neutral-700 border border-neutral-200">
+                                {lead.origin === 'whatsapp_intent' ? 'WhatsApp Direto' : 'Formulário Web'}
+                              </span>
+                              {lead.lgpdConsent && (
+                                <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 font-medium">
+                                  <ShieldCheck className="w-3.5 h-3.5" />
+                                  LGPD OK
+                                </span>
                               )}
                             </div>
-                            <div className="p-3.5 space-y-1">
-                              <p className="text-xs font-semibold text-[#0A0B0E] truncate">{g.title}</p>
-                              <p className="text-[11px] text-neutral-500">
-                                {g.category} · {g.origin}
-                              </p>
+
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-neutral-700">
+                              <span className="inline-flex items-center gap-1.5 font-semibold text-[#0A0B0E] tabular-nums">
+                                <Phone className="w-3.5 h-3.5 text-[#9A7422]" />
+                                {lead.phone}
+                              </span>
+                              {lead.email && <span className="text-neutral-600">{lead.email}</span>}
+                              <span className="text-neutral-600">
+                                Interesse: <strong className="text-[#0A0B0E]">{lead.interest}</strong>
+                              </span>
                             </div>
+
+                            {lead.message && (
+                              <p className="text-xs text-neutral-600 bg-[#F8F6F1] rounded-xl px-3 py-2">
+                                {lead.message}
+                              </p>
+                            )}
+
+                            <p className="inline-flex items-center gap-1.5 text-[11px] text-neutral-400 tabular-nums">
+                              <Clock className="w-3 h-3" />
+                              Recebido em {new Date(lead.createdAt).toLocaleString('pt-BR')}
+                            </p>
                           </div>
 
-                          <div className="px-3.5 py-2.5 border-t border-neutral-100 flex items-center justify-between gap-2 text-[11px]">
-                            <div className="flex items-center gap-1.5">
-                              <button
-                                type="button"
-                                onClick={() => void handleCopyBlobUrl(g.url)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-neutral-200 hover:border-[#0A0B0E]"
-                              >
-                                {copiedBlobUrl === g.url ? (
-                                  <>
-                                    <Check className="w-3 h-3 text-emerald-600" />
-                                    Copiado
-                                  </>
-                                ) : (
-                                  <>
-                                    <Copy className="w-3 h-3" />
-                                    Copiar link
-                                  </>
-                                )}
-                              </button>
-                              {g.mediaType === 'image' && (
-                                <button
-                                  type="button"
-                                  onClick={() => void handleUseAssetAsHero(g.url)}
-                                  title="Definir como imagem principal do Hero"
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-neutral-200 hover:border-[#C8A24B] hover:text-[#9A7422]"
-                                >
-                                  <Sparkles className="w-3 h-3" />
-                                  Hero
-                                </button>
-                              )}
-                            </div>
+                          <div className="flex flex-wrap items-center gap-2 shrink-0">
+                            <a
+                              href={buildLeadWhatsappUrl(lead)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition-colors"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5" />
+                              WhatsApp
+                            </a>
                             <button
                               type="button"
-                              onClick={() => void handleDeleteGallery(g)}
-                              aria-label="Excluir mídia"
-                              className="p-1.5 text-red-600 hover:bg-red-50 rounded-full"
+                              onClick={() => void handleCopyLeadPhone(lead.id, lead.phone)}
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-neutral-300 text-xs text-neutral-700 hover:border-[#0A0B0E]"
+                            >
+                              {copiedLeadId === lead.id ? (
+                                <>
+                                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                                  Copiado
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="w-3.5 h-3.5" />
+                                  Copiar
+                                </>
+                              )}
+                            </button>
+                            <select
+                              value={lead.status}
+                              onChange={(e) =>
+                                void handleLeadStatus(
+                                  lead.id,
+                                  e.target.value as LeadSubmission['status']
+                                )
+                              }
+                              className="px-3 py-1.5 text-xs border border-neutral-300 rounded-full bg-white font-medium"
+                            >
+                              <option value="new">Novo</option>
+                              <option value="contacted">Contatado</option>
+                              <option value="qualified">Qualificado</option>
+                              <option value="archived">Arquivado</option>
+                            </select>
+                            <button
+                              type="button"
+                              onClick={() => void handleDeleteLead(lead.id)}
+                              aria-label="Excluir lead"
+                              className="p-2 text-red-600 hover:bg-red-50 rounded-full"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
                         </div>
-                      ))}
-                    </div>
-                  );
-                })()}
+                      );
+                    })}
+                  </div>
+                )}
               </div>
-            </div>
-          )}
-
-          {/* TAB: LEADS */}
-          {tab === 'leads' && (
-            <div className="bg-white border border-neutral-200 rounded-2xl p-6 space-y-4">
-              <h2 className="font-display text-2xl font-bold text-[#0A0B0E]">
-                Leads e Solicitações Recebidas ({data.leads.length})
-              </h2>
-              {data.leads.length === 0 ? (
-                <p className="text-xs text-neutral-500">
-                  Nenhuma solicitação recebida pelo formulário ainda.
-                </p>
-              ) : (
-                <div className="divide-y divide-neutral-200">
-                  {data.leads.map((lead) => (
-                    <div key={lead.id} className="py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                      <div className="space-y-1">
-                        <p className="text-sm font-semibold text-[#0A0B0E]">
-                          {lead.name} · <span className="tabular-nums">{lead.phone}</span>
-                        </p>
-                        <p className="text-xs text-neutral-600">
-                          Interesse: {lead.interest} {lead.email ? `· ${lead.email}` : ''}
-                        </p>
-                        {lead.message && <p className="text-xs text-neutral-700">{lead.message}</p>}
-                        <p className="text-[11px] text-neutral-400 tabular-nums">
-                          {new Date(lead.createdAt).toLocaleString('pt-BR')} · Consentimento LGPD confirmado
-                        </p>
-                      </div>
-                      <div className="flex items-center gap-2 shrink-0">
-                        <select
-                          value={lead.status}
-                          onChange={(e) =>
-                            void handleLeadStatus(lead.id, e.target.value as LeadSubmission['status'])
-                          }
-                          className="px-3 py-1.5 text-xs border border-neutral-300 rounded-full bg-white"
-                        >
-                          <option value="new">Novo</option>
-                          <option value="contacted">Contatado</option>
-                          <option value="qualified">Qualificado</option>
-                          <option value="archived">Arquivado</option>
-                        </select>
-                        <button
-                          type="button"
-                          onClick={() => void handleDeleteLead(lead.id)}
-                          className="p-2 text-red-600 hover:bg-red-50 rounded-full"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
             </div>
           )}
 
@@ -1842,12 +2078,50 @@ export default function AdminPanel({
                         : 'Aguardando META_APP_ID e META_APP_SECRET'}
                     </p>
                   </div>
+                  <div className="p-4 rounded-xl border border-neutral-200 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-neutral-500">Vercel Blob Storage</p>
+                      <button
+                        type="button"
+                        onClick={() => void handleCheckBlobStatus()}
+                        disabled={checkingBlob}
+                        className="text-[11px] font-semibold text-[#9A7422] hover:underline disabled:opacity-50"
+                      >
+                        {checkingBlob ? 'Testando...' : 'Testar conexão'}
+                      </button>
+                    </div>
+                    <p
+                      className={`font-semibold flex items-center gap-1.5 ${
+                        data.diagnostics.vercelBlobConfigured
+                          ? 'text-emerald-800'
+                          : 'text-[#0A0B0E]'
+                      }`}
+                    >
+                      {data.diagnostics.vercelBlobConfigured ? (
+                        <>
+                          <CheckCircle2 className="w-4 h-4 shrink-0" />
+                          <span>
+                            Auto-configurado
+                            {data.diagnostics.blobStoreId
+                              ? ` (${data.diagnostics.blobStoreId})`
+                              : ''}
+                          </span>
+                        </>
+                      ) : (
+                        'Aguardando Storage conectado na Vercel'
+                      )}
+                    </p>
+                    {(blobStatusNote || data.diagnostics.blobSourceEnv) && (
+                      <p className="text-[11px] text-neutral-500">
+                        {blobStatusNote ||
+                          `Variável detectada: ${data.diagnostics.blobSourceEnv}`}
+                      </p>
+                    )}
+                  </div>
                   <div className="p-4 rounded-xl border border-neutral-200">
-                    <p className="text-neutral-500">Vercel Blob</p>
+                    <p className="text-neutral-500">Domínio & Captação 15s</p>
                     <p className="mt-1 font-semibold text-[#0A0B0E]">
-                      {data.diagnostics.vercelBlobConfigured
-                        ? 'BLOB_READ_WRITE_TOKEN ativo'
-                        : 'Aguardando BLOB_READ_WRITE_TOKEN'}
+                      Aguardando ativação do domínio · /api/leads pronto
                     </p>
                   </div>
                   <div className="p-4 rounded-xl border border-neutral-200">
@@ -1871,11 +2145,11 @@ export default function AdminPanel({
 
                 <div className="p-4 rounded-xl bg-[#F8F6F1] border border-neutral-200 text-xs space-y-2">
                   <p className="font-semibold text-[#0A0B0E]">
-                    Variáveis recomendadas na Vercel (Project Settings → Environment Variables):
+                    Variáveis na Vercel (BLOB_READ_WRITE_TOKEN é injetado automaticamente ao conectar o Storage ao projeto):
                   </p>
                   <p className="font-mono text-neutral-700 leading-relaxed">
-                    ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_SESSION_SECRET, META_APP_ID, META_APP_SECRET,
-                    META_REDIRECT_URI, BLOB_READ_WRITE_TOKEN, CRON_SECRET, GEMINI_API_KEY
+                    ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_SESSION_SECRET, BLOB_READ_WRITE_TOKEN,
+                    META_APP_ID, META_APP_SECRET, META_REDIRECT_URI, CRON_SECRET, GEMINI_API_KEY
                   </p>
                 </div>
               </div>

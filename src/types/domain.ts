@@ -17,7 +17,7 @@ export const VALIDATION_LIMITS = {
   seoDescriptionMax: 240,
   lgpdNoticeMax: 600,
   propertyTitleMax: 160,
-  propertyDescriptionMax: 2000,
+  propertyDescriptionMax: 3000,
   leadNameMax: 120,
   leadPhoneMax: 32,
   leadInterestMax: 120,
@@ -236,6 +236,8 @@ export interface IntegrationDiagnostics {
   metaRedirectUri: string;
   metaConnectionState: InstagramConnectionState;
   vercelBlobConfigured: boolean;
+  blobStoreId?: string;
+  blobSourceEnv?: string;
   geminiConfigured: boolean;
   cronConfigured: boolean;
 }

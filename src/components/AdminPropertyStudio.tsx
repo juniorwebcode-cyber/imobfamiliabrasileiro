@@ -13,7 +13,6 @@ import {
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   VALIDATION_LIMITS,
-  type GalleryAsset,
   type PropertyListing,
 } from '../types/domain';
 import { PropertyImage } from './PropertyImage';
@@ -42,7 +41,6 @@ const QUICK_HIGHLIGHTS = [
 interface AdminPropertyStudioProps {
   token: string;
   editingProperty: PropertyListing | null;
-  galleries: GalleryAsset[];
   blobConfigured: boolean;
   onCancelEdit: () => void;
   onSaved: (message: string, savedProperty: PropertyListing) => Promise<void>;
@@ -52,7 +50,6 @@ interface AdminPropertyStudioProps {
 export function AdminPropertyStudio({
   token,
   editingProperty,
-  galleries,
   blobConfigured,
   onCancelEdit,
   onSaved,
@@ -79,11 +76,6 @@ export function AdminPropertyStudio({
   const [featured, setFeatured] = useState(false);
   const [manualUrlInput, setManualUrlInput] = useState('');
   const [saving, setSaving] = useState(false);
-
-  // Picker modal for selecting existing Vercel Blob media
-  const [libraryPickerTarget, setLibraryPickerTarget] = useState<
-    null | 'cover' | 'album' | 'video'
-  >(null);
 
   useEffect(() => {
     if (editingProperty) {
@@ -174,9 +166,9 @@ export function AdminPropertyStudio({
   };
 
   const appendAlbumUrls = (urls: string[]) => {
-    const valid = urls.filter(Boolean);
+    const valid = urls.map((u) => u.trim()).filter(Boolean);
     if (valid.length === 0) return;
-    setGalleryUrls((prev) => Array.from(new Set([...prev, ...valid])).slice(0, 80));
+    setGalleryUrls((prev) => Array.from(new Set([...prev, ...valid])).slice(0, 120));
     if (!imageUrl) {
       setImageUrl(valid[0]);
     }
@@ -192,7 +184,7 @@ export function AdminPropertyStudio({
     setSaving(true);
     const effectiveGallery = Array.from(
       new Set([imageUrl.trim(), ...galleryUrls].filter(Boolean))
-    ).slice(0, 80);
+    ).slice(0, 120);
     const effectiveCover = imageUrl.trim() || effectiveGallery[0] || '';
 
     const payload = {
@@ -279,10 +271,6 @@ export function AdminPropertyStudio({
     createdAt: '',
     updatedAt: '',
   };
-
-  const filteredLibraryAssets = galleries.filter((g) =>
-    libraryPickerTarget === 'video' ? g.mediaType === 'video' : g.mediaType === 'image'
-  );
 
   return (
     <form
@@ -568,11 +556,11 @@ export function AdminPropertyStudio({
         />
       </div>
 
-      {/* Section 4: Vercel Blob Device Uploads (Cover + Full Album + Video) */}
+      {/* Section 4: Photos, Album & Video via Direct URLs */}
       <div className="space-y-5 pt-2 border-t border-neutral-100">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
-            4. Fotos, Álbum Completo & Vídeo — Vercel Blob Storage
+            4. Fotos, Álbum Completo & Vídeo
           </h3>
           <span className="text-[11px] text-neutral-500">
             Marca d&apos;água oficial Família Brasileiro aplicada automaticamente em todas as fotos
@@ -604,23 +592,31 @@ export function AdminPropertyStudio({
           <div className="lg:col-span-8 space-y-3">
             <VercelBlobDropzone
               token={token}
-              category={`imoveis/${code || 'capa'}`}
-              galleryCategoryLabel="Imóveis"
-              titlePrefix={title || (code ? `Cód. ${code}` : 'Capa Imóvel')}
+              category={`imoveis/${code.trim() || 'capa'}`}
               multiple={false}
               compact
+              registerInGallery={false}
               blobConfigured={blobConfigured}
-              buttonLabel="Subir foto de capa"
-              helperText="Selecione a foto principal diretamente do seu celular ou computador para o Vercel Blob."
+              buttonLabel="Enviar foto de capa"
+              helperText="Suba a foto de capa direto do celular ou computador para o Vercel Blob."
               onUploaded={(results) => {
-                const url = results[0]?.url;
-                if (url) {
-                  setImageUrl(url);
-                  appendAlbumUrls([url]);
+                if (results[0]?.url) {
+                  setImageUrl(results[0].url);
+                  appendAlbumUrls([results[0].url]);
                 }
               }}
-              onOpenLibrary={() => setLibraryPickerTarget('cover')}
             />
+            <div className="space-y-1">
+              <label className="text-xs font-medium text-neutral-700 block">
+                Ou informe a URL da foto principal (HTTPS)
+              </label>
+              <input
+                value={imageUrl}
+                onChange={(e) => setImageUrl(e.target.value)}
+                placeholder="https://..."
+                className="w-full px-3.5 py-2.5 text-sm border border-neutral-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#C8A24B]"
+              />
+            </div>
           </div>
         </div>
 
@@ -636,21 +632,20 @@ export function AdminPropertyStudio({
 
           <VercelBlobDropzone
             token={token}
-            category={`imoveis/${code || 'album'}`}
-            galleryCategoryLabel="Imóveis"
-            titlePrefix={title || (code ? `Cód. ${code}` : 'Álbum Imóvel')}
+            category={`imoveis/${code.trim() || 'album'}`}
             multiple={true}
+            compact
+            registerInGallery={false}
             blobConfigured={blobConfigured}
-            buttonLabel="Subir várias fotos"
-            helperText="Envie várias fotos de uma só vez do dispositivo direto para o Vercel Blob Storage."
+            buttonLabel="Enviar múltiplas fotos"
+            helperText="Selecione várias fotos de uma vez para adicionar automaticamente ao álbum via Vercel Blob."
             onUploaded={(results) => {
               appendAlbumUrls(results.map((r) => r.url));
             }}
-            onOpenLibrary={() => setLibraryPickerTarget('album')}
           />
 
           {galleryUrls.length > 0 && (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 pt-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 pt-1">
               {galleryUrls.map((url, idx) => {
                 const isCover = url === imageUrl;
                 return (
@@ -726,35 +721,35 @@ export function AdminPropertyStudio({
             </div>
           )}
 
-          {/* Optional external URL add for power users */}
           <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-neutral-200/70">
-            <input
+            <textarea
+              rows={2}
               value={manualUrlInput}
               onChange={(e) => setManualUrlInput(e.target.value)}
-              placeholder="Opcional: colar URL HTTPS adicional no álbum..."
-              className="flex-1 px-3.5 py-2 text-xs border border-neutral-300 rounded-full bg-white"
+              placeholder="Cole uma ou várias URLs HTTPS de fotos (uma por linha)..."
+              className="flex-1 px-3.5 py-2 text-xs border border-neutral-300 rounded-2xl bg-white"
             />
             <button
               type="button"
               onClick={() => {
                 if (manualUrlInput.trim()) {
-                  appendAlbumUrls([manualUrlInput.trim()]);
+                  appendAlbumUrls(manualUrlInput.split(/\r?\n/));
                   setManualUrlInput('');
                 }
               }}
-              className="px-4 py-2 rounded-full border border-neutral-300 bg-white text-xs font-medium hover:border-[#0A0B0E]"
+              className="px-4 py-2 rounded-full border border-neutral-300 bg-white text-xs font-medium hover:border-[#0A0B0E] self-start sm:self-center"
             >
-              Anexar URL ao álbum
+              Adicionar ao álbum
             </button>
           </div>
         </div>
 
-        {/* 4C. Property Video Upload (Vercel Blob) */}
+        {/* 4C. Property Video URL */}
         <div className="space-y-3 bg-[#F8F6F1]/60 p-4 sm:p-5 rounded-2xl border border-neutral-200/80">
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-semibold text-[#0A0B0E] inline-flex items-center gap-1.5">
               <Video className="w-4 h-4 text-[#9A7422]" />
-              Vídeo de Apresentação do Imóvel (opcional — até 50 MB)
+              Vídeo de Apresentação do Imóvel (opcional)
             </p>
             {videoUrl && (
               <button
@@ -769,19 +764,26 @@ export function AdminPropertyStudio({
 
           <VercelBlobDropzone
             token={token}
-            category={`imoveis/${code || 'videos'}`}
-            galleryCategoryLabel="Imóveis"
-            titlePrefix={title ? `Vídeo — ${title}` : 'Vídeo Imóvel'}
+            category={`imoveis/${code.trim() || 'video'}`}
             accept="video/mp4,video/webm,video/quicktime"
             multiple={false}
             compact
+            registerInGallery={false}
             blobConfigured={blobConfigured}
-            buttonLabel="Subir vídeo do dispositivo"
-            helperText="Envie um tour em MP4, WEBM ou MOV direto do celular para o Vercel Blob."
+            buttonLabel="Enviar vídeo MP4/WEBM"
+            helperText="Envio direto até 50 MB para o Vercel Blob Storage."
             onUploaded={(results) => {
-              if (results[0]?.url) setVideoUrl(results[0].url);
+              if (results[0]?.url) {
+                setVideoUrl(results[0].url);
+              }
             }}
-            onOpenLibrary={() => setLibraryPickerTarget('video')}
+          />
+
+          <input
+            value={videoUrl}
+            onChange={(e) => setVideoUrl(e.target.value)}
+            placeholder="Ou informe URL HTTPS do vídeo MP4/WEBM (opcional)"
+            className="w-full px-3.5 py-2.5 text-sm border border-neutral-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-[#C8A24B]"
           />
 
           {videoUrl && (
@@ -829,80 +831,6 @@ export function AdminPropertyStudio({
               : 'Publicar Imóvel Completo'}
         </button>
       </div>
-
-      {/* Modal: Select Asset from Acervo Vercel Blob */}
-      {libraryPickerTarget && (
-        <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Selecionar mídia do Acervo Vercel Blob"
-        >
-          <div className="bg-white rounded-3xl max-w-3xl w-full max-h-[82vh] flex flex-col overflow-hidden border border-neutral-200 shadow-2xl">
-            <div className="p-5 border-b border-neutral-200 flex items-center justify-between gap-4">
-              <div>
-                <h4 className="font-display text-xl font-bold text-[#0A0B0E]">
-                  Acervo Vercel Blob ({filteredLibraryAssets.length})
-                </h4>
-                <p className="text-xs text-neutral-500">
-                  Clique em um arquivo enviado anteriormente para reutilizá-lo neste imóvel.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setLibraryPickerTarget(null)}
-                aria-label="Fechar acervo"
-                className="p-2 rounded-full hover:bg-neutral-100"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="p-5 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 gap-4">
-              {filteredLibraryAssets.length === 0 ? (
-                <p className="col-span-full text-xs text-neutral-500 py-8 text-center">
-                  Nenhum arquivo compatível no acervo ainda. Faça um envio do dispositivo acima.
-                </p>
-              ) : (
-                filteredLibraryAssets.map((asset) => (
-                  <button
-                    key={asset.id}
-                    type="button"
-                    onClick={() => {
-                      if (libraryPickerTarget === 'cover') {
-                        setImageUrl(asset.url);
-                        appendAlbumUrls([asset.url]);
-                      } else if (libraryPickerTarget === 'album') {
-                        appendAlbumUrls([asset.url]);
-                      } else if (libraryPickerTarget === 'video') {
-                        setVideoUrl(asset.url);
-                      }
-                      setLibraryPickerTarget(null);
-                    }}
-                    className="group text-left border border-neutral-200 rounded-2xl overflow-hidden hover:border-[#C8A24B] transition-colors"
-                  >
-                    <div className="aspect-[4/3] bg-neutral-100">
-                      {asset.mediaType === 'video' ? (
-                        <video className="w-full h-full object-cover" src={asset.url} />
-                      ) : (
-                        <img
-                          src={asset.url}
-                          alt={asset.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                        />
-                      )}
-                    </div>
-                    <div className="p-2.5">
-                      <p className="text-xs font-semibold text-[#0A0B0E] truncate">{asset.title}</p>
-                      <p className="text-[10px] text-neutral-500 truncate">{asset.category}</p>
-                    </div>
-                  </button>
-                ))
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </form>
   );
 }

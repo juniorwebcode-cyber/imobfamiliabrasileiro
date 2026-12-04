@@ -37,7 +37,7 @@ export function VercelBlobDropzone({
   blobConfigured,
   buttonLabel = 'Enviar do dispositivo',
   helperText,
-  registerInGallery = true,
+  registerInGallery = false,
   onUploaded,
   onOpenLibrary,
 }: VercelBlobDropzoneProps) {
@@ -152,8 +152,8 @@ export function VercelBlobDropzone({
             <p className="text-[11px] text-neutral-500">
               {helperText ||
                 (blobConfigured
-                  ? 'Vercel Blob ativo — envio direto do celular ou computador com URL definitiva.'
-                  : 'Aguardando BLOB_READ_WRITE_TOKEN nas variáveis de ambiente da Vercel.')}
+                  ? 'Vercel Blob conectado automaticamente — envie direto do celular ou computador.'
+                  : 'Conecte o Vercel Blob Storage na Vercel (Storage → Connect Project) para ativar envios sem configuração manual.')}
             </p>
           </div>
 

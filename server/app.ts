@@ -1,5 +1,5 @@
 import { GoogleGenAI } from '@google/genai';
-import { del, put } from '@vercel/blob';
+import { del, list, put } from '@vercel/blob';
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
 import express, { type Express, type Request, type Response } from 'express';
 import firebaseConfig from '../firebase-applet-config.json';
@@ -73,6 +73,47 @@ function resolvePublicBaseUrl(req: Request): string {
   const host = req.get('host');
   const proto = req.headers['x-forwarded-proto'] === 'https' ? 'https' : req.protocol || 'http';
   return host ? `${proto}://${host}` : 'http://localhost:3000';
+}
+
+function resolveVercelBlobConfig(): {
+  token: string;
+  storeId: string;
+  sourceEnv: string;
+} {
+  const candidates: Array<[string, string | undefined]> = [
+    ['BLOB_READ_WRITE_TOKEN', process.env.BLOB_READ_WRITE_TOKEN],
+    ['VERCEL_BLOB_READ_WRITE_TOKEN', process.env.VERCEL_BLOB_READ_WRITE_TOKEN],
+  ];
+
+  for (const [key, val] of Object.entries(process.env)) {
+    if (
+      key.endsWith('_BLOB_READ_WRITE_TOKEN') &&
+      key !== 'BLOB_READ_WRITE_TOKEN' &&
+      key !== 'VERCEL_BLOB_READ_WRITE_TOKEN'
+    ) {
+      candidates.push([key, val]);
+    }
+  }
+
+  for (const [envKey, raw] of candidates) {
+    const trimmed = typeof raw === 'string' ? raw.trim() : '';
+    if (trimmed) {
+      const parts = trimmed.split('_');
+      const derivedStoreId = parts[3] ? `store_${parts[3]}` : '';
+      const storeId = (process.env.BLOB_STORE_ID || derivedStoreId || '').trim();
+      return {
+        token: trimmed,
+        storeId,
+        sourceEnv: envKey,
+      };
+    }
+  }
+
+  return {
+    token: '',
+    storeId: (process.env.BLOB_STORE_ID || '').trim(),
+    sourceEnv: '',
+  };
 }
 
 export function createApiApp(): Express {
@@ -295,7 +336,9 @@ export function createApiApp(): Express {
         metaOAuthConfigured: isMetaOAuthConfigured(),
         metaRedirectUri: resolveRedirectUri(),
         metaConnectionState: store.socialAccount.connectionState,
-        vercelBlobConfigured: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+        vercelBlobConfigured: Boolean(resolveVercelBlobConfig().token),
+        blobStoreId: resolveVercelBlobConfig().storeId || undefined,
+        blobSourceEnv: resolveVercelBlobConfig().sourceEnv || undefined,
         geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
         cronConfigured: Boolean(process.env.CRON_SECRET),
       },
@@ -373,7 +416,7 @@ export function createApiApp(): Express {
       ? body.galleryUrls
           .map((u) => sanitizeSafeUrl(u, VALIDATION_LIMITS.urlMax))
           .filter(Boolean)
-          .slice(0, 80)
+          .slice(0, 120)
       : [];
     const primaryImage = sanitizeSafeUrl(body.imageUrl, VALIDATION_LIMITS.urlMax) || rawGallery[0] || '';
     const galleryUrls =
@@ -448,7 +491,7 @@ export function createApiApp(): Express {
       ? body.galleryUrls
           .map((u) => sanitizeSafeUrl(u, VALIDATION_LIMITS.urlMax))
           .filter(Boolean)
-          .slice(0, 80)
+          .slice(0, 120)
       : existing.galleryUrls;
     const nextHighlights = Array.isArray(body.highlights)
       ? body.highlights.map((h) => cleanString(h, 120)).filter(Boolean).slice(0, 12)
@@ -772,6 +815,47 @@ export function createApiApp(): Express {
     res.status(result.ok ? 200 : 400).json(result);
   });
 
+  // Admin status & connectivity probe for Vercel Blob Storage
+  app.get('/api/blob/status', requireAdmin, async (_req: AuthenticatedRequest, res: Response) => {
+    const blobCfg = resolveVercelBlobConfig();
+    if (!blobCfg.token) {
+      res.json({
+        ok: true,
+        configured: false,
+        reachable: false,
+        storeId: blobCfg.storeId || null,
+        sourceEnv: null,
+        message:
+          'Aguardando conexão do Storage Vercel Blob (BLOB_READ_WRITE_TOKEN no ambiente).',
+      });
+      return;
+    }
+
+    try {
+      await list({ limit: 1, token: blobCfg.token });
+      res.json({
+        ok: true,
+        configured: true,
+        reachable: true,
+        storeId: blobCfg.storeId || null,
+        sourceEnv: blobCfg.sourceEnv,
+        message: 'Storage Vercel Blob conectado e respondendo normalmente.',
+      });
+    } catch (err) {
+      res.status(502).json({
+        ok: false,
+        configured: true,
+        reachable: false,
+        storeId: blobCfg.storeId || null,
+        sourceEnv: blobCfg.sourceEnv,
+        message:
+          err instanceof Error
+            ? `Token encontrado (${blobCfg.sourceEnv}), mas a validação falhou: ${err.message}`
+            : 'Falha ao validar conexão com o Vercel Blob Storage.',
+      });
+    }
+  });
+
   // Direct browser-to-Vercel Blob client token exchange (handles high-res photos & videos without serverless 4.5MB limit)
   app.post('/api/blob/handle-upload', async (req: Request, res: Response) => {
     const body = req.body as HandleUploadBody;
@@ -783,25 +867,35 @@ export function createApiApp(): Express {
       const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
       const verified = token ? verifyAdminSessionToken(token) : null;
       if (!verified) {
-        res.status(401).json({ error: 'UNAUTHORIZED', message: 'Sessão administrativa necessária para enviar arquivos.' });
+        res.status(401).json({
+          error: 'UNAUTHORIZED',
+          message: 'Sessão administrativa necessária para enviar arquivos.',
+        });
         return;
       }
       adminEmail = verified.email;
     }
 
-    if (!process.env.BLOB_READ_WRITE_TOKEN) {
+    const blobCfg = resolveVercelBlobConfig();
+    if (!blobCfg.token) {
       res.status(400).json({
         error: 'MISSING_BLOB_TOKEN',
-        message: 'Configure BLOB_READ_WRITE_TOKEN nas variáveis de ambiente para enviar arquivos ao Vercel Blob.',
+        message:
+          'Conecte o Vercel Blob Storage ao projeto (BLOB_READ_WRITE_TOKEN) para enviar arquivos do dispositivo.',
       });
       return;
     }
+
+    const shouldEnableCallback =
+      body?.type === 'blob.upload-completed' ||
+      process.env.VERCEL === '1' ||
+      Boolean(process.env.VERCEL_BLOB_CALLBACK_URL);
 
     try {
       const jsonResponse = await handleUpload({
         body,
         request: req,
-        token: process.env.BLOB_READ_WRITE_TOKEN,
+        token: blobCfg.token,
         onBeforeGenerateToken: async (pathname, clientPayload) => {
           const safeName = cleanString(pathname.split('/').pop() || 'arquivo', 140).replace(
             /[^a-zA-Z0-9._-]/g,
@@ -829,22 +923,28 @@ export function createApiApp(): Express {
             }),
           };
         },
-        onUploadCompleted: async ({ blob, tokenPayload }) => {
-          let actor = 'admin';
-          try {
-            const parsed = tokenPayload ? (JSON.parse(tokenPayload) as { actorEmail?: string }) : {};
-            if (parsed.actorEmail) actor = parsed.actorEmail;
-          } catch {
-            // ignore parse fallback
-          }
-          appendAuditLog({
-            action: 'VERCEL_BLOB_CLIENT_UPLOAD',
-            targetCollection: 'galleries',
-            targetId: blob.url,
-            actorEmail: actor,
-            details: `Upload direto concluído para Vercel Blob (${blob.pathname}).`,
-          });
-        },
+        ...(shouldEnableCallback
+          ? {
+              onUploadCompleted: async ({ blob, tokenPayload }) => {
+                let actor = 'admin';
+                try {
+                  const parsed = tokenPayload
+                    ? (JSON.parse(tokenPayload) as { actorEmail?: string })
+                    : {};
+                  if (parsed.actorEmail) actor = parsed.actorEmail;
+                } catch {
+                  // ignore parse fallback
+                }
+                appendAuditLog({
+                  action: 'VERCEL_BLOB_CLIENT_UPLOAD',
+                  targetCollection: 'properties',
+                  targetId: blob.url,
+                  actorEmail: actor,
+                  details: `Upload direto concluído para Vercel Blob (${blob.pathname}).`,
+                });
+              },
+            }
+          : {}),
       });
       res.json(jsonResponse);
     } catch (err) {
@@ -857,17 +957,20 @@ export function createApiApp(): Express {
 
   // Server-proxied Vercel Blob Upload fallback (for small/medium files & local preview environments)
   app.post('/api/blob/upload', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
-    if (!process.env.BLOB_READ_WRITE_TOKEN) {
+    const blobCfg = resolveVercelBlobConfig();
+    if (!blobCfg.token) {
       res.status(400).json({
         error: 'MISSING_BLOB_TOKEN',
-        message: 'Configure BLOB_READ_WRITE_TOKEN nas variáveis de ambiente para enviar arquivos ao Vercel Blob.',
+        message:
+          'Conecte o Vercel Blob Storage ao projeto (BLOB_READ_WRITE_TOKEN) para enviar arquivos do dispositivo.',
       });
       return;
     }
     const body = req.body as Record<string, unknown>;
     const fileName = cleanString(body.fileName, 160).replace(/[^a-zA-Z0-9._-]/g, '_');
     const mimeType = cleanString(body.mimeType, 80);
-    const category = cleanString(body.category || 'imoveis', 40).replace(/[^a-zA-Z0-9_-]/g, '') || 'imoveis';
+    const category =
+      cleanString(body.category || 'imoveis', 40).replace(/[^a-zA-Z0-9_-]/g, '') || 'imoveis';
     const base64Data = typeof body.base64Data === 'string' ? body.base64Data : '';
 
     const allowedMimes = [
@@ -893,7 +996,10 @@ export function createApiApp(): Express {
     }
     const buffer = Buffer.from(base64Data, 'base64');
     if (buffer.byteLength > 8 * 1024 * 1024) {
-      res.status(400).json({ error: 'FILE_TOO_LARGE', message: 'Limite máximo de 8 MB no modo proxy.' });
+      res.status(400).json({
+        error: 'FILE_TOO_LARGE',
+        message: 'Limite máximo de 8 MB no modo proxy.',
+      });
       return;
     }
 
@@ -902,13 +1008,14 @@ export function createApiApp(): Express {
         access: 'public',
         contentType: mimeType,
         addRandomSuffix: true,
+        token: blobCfg.token,
       });
       appendAuditLog({
         action: 'VERCEL_BLOB_UPLOAD',
-        targetCollection: 'galleries',
+        targetCollection: 'properties',
         targetId: blob.url,
         actorEmail: req.adminEmail || 'admin',
-        details: `Arquivo próprio "${fileName}" enviado para Vercel Blob (${category}).`,
+        details: `Arquivo "${fileName}" enviado para Vercel Blob (${category}).`,
       });
       res.status(201).json({ ok: true, url: blob.url, originalName: fileName });
     } catch (err) {
@@ -923,19 +1030,33 @@ export function createApiApp(): Express {
   app.post('/api/blob/delete', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
     const body = req.body as Record<string, unknown>;
     const safeUrl = sanitizeSafeUrl(body.url, VALIDATION_LIMITS.urlMax);
-    if (!safeUrl || !safeUrl.includes('.blob.vercel-storage.com')) {
+    let isValidBlobHost = false;
+    if (safeUrl) {
+      try {
+        const parsed = new URL(safeUrl);
+        isValidBlobHost =
+          parsed.protocol === 'https:' && parsed.hostname.endsWith('.blob.vercel-storage.com');
+      } catch {
+        isValidBlobHost = false;
+      }
+    }
+    if (!safeUrl || !isValidBlobHost) {
       res.status(400).json({ error: 'INVALID_BLOB_URL', message: 'URL Vercel Blob inválida.' });
       return;
     }
-    if (!process.env.BLOB_READ_WRITE_TOKEN) {
-      res.status(400).json({ error: 'MISSING_BLOB_TOKEN', message: 'BLOB_READ_WRITE_TOKEN ausente.' });
+    const blobCfg = resolveVercelBlobConfig();
+    if (!blobCfg.token) {
+      res.status(400).json({
+        error: 'MISSING_BLOB_TOKEN',
+        message: 'BLOB_READ_WRITE_TOKEN ausente no ambiente.',
+      });
       return;
     }
     try {
-      await del(safeUrl, { token: process.env.BLOB_READ_WRITE_TOKEN });
+      await del(safeUrl, { token: blobCfg.token });
       appendAuditLog({
         action: 'VERCEL_BLOB_DELETED',
-        targetCollection: 'galleries',
+        targetCollection: 'properties',
         targetId: safeUrl,
         actorEmail: req.adminEmail || 'admin',
         details: 'Arquivo removido do Vercel Blob Storage.',
@@ -1062,6 +1183,15 @@ export function createApiApp(): Express {
     <priority>1.0</priority>
   </url>
 </urlset>`);
+  });
+
+  // Global error handler ensuring JSON responses instead of HTML error pages
+  app.use((err: unknown, _req: Request, res: Response, _next: unknown) => {
+    console.error('API Error:', err);
+    res.status(500).json({
+      error: 'SERVER_ERROR',
+      message: err instanceof Error ? err.message : 'Erro interno no servidor.',
+    });
   });
 
   return app;

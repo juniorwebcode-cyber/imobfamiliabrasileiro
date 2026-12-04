@@ -14,7 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
   INSTAGRAM_EMPTY_MESSAGE,
   OFFICIAL_INSTAGRAM_URL,
@@ -80,39 +80,56 @@ function InstagramMediaCard({ item }: { item: InstagramMediaItem }) {
   const activeSrc = slides[slideIdx] || item.thumbnailUrl || '';
 
   return (
-    <SpotlightCard className="bg-white border border-neutral-200/90 rounded-2xl overflow-hidden flex flex-col">
-      <div className="relative aspect-[4/5] bg-neutral-100 overflow-hidden">
-        {item.mediaType === 'UNAVAILABLE' ? (
-          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-neutral-100 text-neutral-600">
-            <Instagram className="w-8 h-8 mb-2 text-neutral-400" />
-            <p className="text-sm font-medium text-[#0A0B0E]">Mídia indisponível na API</p>
-            <p className="text-xs text-neutral-500 mt-1">
-              Consulte a publicação diretamente no perfil oficial.
-            </p>
-          </div>
-        ) : item.mediaType === 'VIDEO' || item.mediaType === 'REEL' ? (
+    <SpotlightCard className="bg-white border border-neutral-200/90 rounded-2xl overflow-hidden flex flex-col h-full">
+      {/* Cabeçalho estilo perfil do Instagram */}
+      <div className="px-4 py-3 border-b border-neutral-100 flex items-center justify-between gap-2 bg-white">
+        <a
+          href={OFFICIAL_INSTAGRAM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2.5 min-w-0 group"
+        >
+          <BrandMark size={28} />
+          <span className="text-xs font-semibold text-[#0A0B0E] group-hover:text-[#9A7422] transition-colors truncate">
+            @{item.username || 'vemcombrasileiro'}
+          </span>
+        </a>
+        <a
+          href={item.permalink}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Abrir publicação no Instagram"
+          className="text-neutral-400 hover:text-[#9A7422] transition-colors shrink-0"
+        >
+          <Instagram className="w-4 h-4" />
+        </a>
+      </div>
+
+      {/* Container 3:4 igual em todos os cards para exibir as fotos completas sem cortes */}
+      <a
+        href={item.permalink}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="relative aspect-[3/4] w-full bg-[#0A0B0E] overflow-hidden block group"
+      >
+        {item.mediaType === 'VIDEO' || item.mediaType === 'REEL' ? (
           item.mediaUrl ? (
             <video
               controls
               preload="metadata"
               poster={item.thumbnailUrl || undefined}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain bg-[#0A0B0E]"
               src={item.mediaUrl}
             />
           ) : item.thumbnailUrl ? (
-            <a
-              href={item.permalink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block w-full h-full relative group"
-            >
+            <>
               <img
                 src={item.thumbnailUrl}
                 alt={item.caption ? item.caption.slice(0, 80) : 'Vídeo oficial no Instagram'}
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className="w-full h-full object-contain bg-[#0A0B0E] transition-transform duration-500 group-hover:scale-[1.02]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-center justify-center">
                 <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/95 text-[#0A0B0E] rounded-full text-xs font-semibold shadow-lg">
@@ -120,28 +137,23 @@ function InstagramMediaCard({ item }: { item: InstagramMediaItem }) {
                   Assistir no Instagram
                 </span>
               </div>
-            </a>
+            </>
           ) : (
             <div className="w-full h-full flex items-center justify-center bg-[#0A0B0E] text-white p-6 text-center">
-              <a
-                href={item.permalink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm underline underline-offset-4"
-              >
+              <span className="inline-flex items-center gap-2 text-sm underline underline-offset-4">
                 <Play className="w-4 h-4 text-[#DFB960]" />
                 Ver Reel no Instagram
-              </a>
+              </span>
             </div>
           )
         ) : activeSrc ? (
           <img
             src={activeSrc}
-            alt={item.caption ? item.caption.slice(0, 90) : 'Publicação oficial @vemcombrasileiro'}
+            alt={item.caption ? item.caption.slice(0, 90) : 'Publicação @vemcombrasileiro'}
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain bg-[#0A0B0E] transition-transform duration-500 group-hover:scale-[1.02]"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-neutral-100 text-neutral-500 text-xs">
@@ -153,7 +165,10 @@ function InstagramMediaCard({ item }: { item: InstagramMediaItem }) {
           <div className="absolute inset-x-3 bottom-3 flex items-center justify-between">
             <button
               type="button"
-              onClick={() => setSlideIdx((prev) => (prev - 1 + slides.length) % slides.length)}
+              onClick={(e) => {
+                e.preventDefault();
+                setSlideIdx((prev) => (prev - 1 + slides.length) % slides.length);
+              }}
               aria-label="Slide anterior"
               className="w-9 h-9 rounded-full bg-black/75 text-white flex items-center justify-center hover:bg-black transition-colors"
             >
@@ -164,7 +179,10 @@ function InstagramMediaCard({ item }: { item: InstagramMediaItem }) {
             </span>
             <button
               type="button"
-              onClick={() => setSlideIdx((prev) => (prev + 1) % slides.length)}
+              onClick={(e) => {
+                e.preventDefault();
+                setSlideIdx((prev) => (prev + 1) % slides.length);
+              }}
               aria-label="Próximo slide"
               className="w-9 h-9 rounded-full bg-black/75 text-white flex items-center justify-center hover:bg-black transition-colors"
             >
@@ -172,26 +190,16 @@ function InstagramMediaCard({ item }: { item: InstagramMediaItem }) {
             </button>
           </div>
         )}
-      </div>
+      </a>
 
-      <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+      <div className="p-5 flex-1 flex flex-col justify-between gap-4">
         <div className="space-y-2">
-          <div className="flex items-center gap-2 text-xs text-neutral-500">
-            <span>
-              {item.mediaType === 'CAROUSEL_ALBUM'
-                ? 'Carrossel'
-                : item.mediaType === 'VIDEO' || item.mediaType === 'REEL'
-                  ? 'Vídeo / Reel'
-                  : 'Foto'}
-            </span>
-            {item.timestamp && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="tabular-nums">{formatDatePtBr(item.timestamp)}</span>
-              </>
-            )}
-          </div>
-          <p className="text-sm text-neutral-700 leading-relaxed line-clamp-4 whitespace-pre-line">
+          {item.timestamp && (
+            <p className="text-xs text-neutral-500 tabular-nums">
+              {formatDatePtBr(item.timestamp)}
+            </p>
+          )}
+          <p className="text-sm text-neutral-700 leading-relaxed line-clamp-3 whitespace-pre-line">
             {item.caption || 'Publicação oficial do perfil @vemcombrasileiro.'}
           </p>
         </div>
@@ -202,7 +210,7 @@ function InstagramMediaCard({ item }: { item: InstagramMediaItem }) {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A0B0E] hover:text-[#9A7422] transition-colors"
         >
-          Ver publicação original no Instagram
+          Ver publicação no Instagram
           <ExternalLink className="w-3.5 h-3.5" />
         </a>
       </div>
@@ -540,13 +548,26 @@ export function PublicHome({
     return (prioritized.length >= 3 ? prioritized : pool).slice(0, 3);
   }, [properties]);
 
+  const deferredSearchQuery = useDeferredValue(searchQuery);
+
+  const searchIndex = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const p of properties) {
+      map.set(
+        p.id,
+        `${p.code || ''} ${p.title} ${p.neighborhood} ${p.city} ${p.priceLabel} ${p.description}`.toLowerCase()
+      );
+    }
+    return map;
+  }, [properties]);
+
   const filteredProperties = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
+    const q = deferredSearchQuery.trim().toLowerCase();
     const list = properties.filter((p) => {
       if (propertyFilter !== 'all' && p.propertyType !== propertyFilter) return false;
       if (cityFilter !== 'all' && p.city !== cityFilter) return false;
       if (q) {
-        const hay = `${p.code || ''} ${p.title} ${p.neighborhood} ${p.city} ${p.priceLabel} ${p.description}`.toLowerCase();
+        const hay = searchIndex.get(p.id) || '';
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -563,7 +584,7 @@ export function PublicHome({
       });
     }
     return list;
-  }, [properties, propertyFilter, cityFilter, searchQuery, sortOrder]);
+  }, [properties, searchIndex, propertyFilter, cityFilter, deferredSearchQuery, sortOrder]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProperties.length / PROPERTIES_PER_PAGE));
 
@@ -1409,20 +1430,20 @@ export function PublicHome({
           </div>
         </section>
 
-        {/* 4. INSTAGRAM REAL — @vemcombrasileiro */}
+        {/* 4. INSTAGRAM — @vemcombrasileiro */}
         <section id="instagram" className="py-16 lg:py-24 bg-white border-b border-neutral-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="space-y-2 max-w-2xl">
                 <p className="text-xs font-medium text-[#9A7422]">
-                  Integração oficial · {settings.instagramHandle}
+                  Instagram Oficial · {settings.instagramHandle}
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0A0B0E] text-balance">
-                  Publicações reais do Instagram
+                  Publicações do nosso Instagram
                 </h2>
                 <p className="text-sm text-neutral-600">
-                  Feed sincronizado exclusivamente pela API oficial da Meta, preservando legendas,
-                  datas e links originais sem conteúdo simulado.
+                  Acompanhe novidades, lançamentos e imóveis selecionados diretamente no perfil{' '}
+                  {settings.instagramHandle}.
                 </p>
               </div>
 
@@ -1434,13 +1455,13 @@ export function PublicHome({
                 className="!px-5 !py-2.5 !text-xs"
               >
                 <Instagram className="w-4 h-4 text-[#9A7422]" />
-                Abrir {settings.instagramHandle}
+                Seguir {settings.instagramHandle}
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </LuxuryButton>
             </div>
 
             {instagramMedia.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
                 {instagramMedia.map((item) => (
                   <InstagramMediaCard key={item.id} item={item} />
                 ))}
@@ -1449,13 +1470,9 @@ export function PublicHome({
               <div className="bg-[#0A0B0E] text-[#FAF9F6] rounded-3xl p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center shadow-[0_24px_60px_-20px_rgba(10,11,14,0.45)]">
                 <div className="lg:col-span-8 space-y-5">
                   <div className="text-xs text-neutral-400 flex items-center gap-2">
-                    <span>Situação da API oficial:</span>
+                    <span>Perfil Oficial:</span>
                     <span className="font-semibold text-[#DFB960]">
-                      {socialAccount.connectionState === 'connected'
-                        ? 'Conectado (nenhuma publicação visível importada)'
-                        : socialAccount.connectionState === 'token_expired'
-                          ? 'Token expirado — aguardando renovação administrativa'
-                          : 'Aguardando autorização oficial no painel'}
+                      {settings.instagramHandle}
                     </span>
                   </div>
                   <p className="font-display text-2xl sm:text-4xl font-semibold text-white leading-snug text-balance">

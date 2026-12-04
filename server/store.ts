@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import catalogPropertiesData from '../src/data/catalogProperties.json';
 import {
+  DEFAULT_INSTAGRAM_POSTS,
   DEFAULT_SITE_SETTINGS,
   INITIAL_AUDIT_ITEMS,
   INITIAL_CONFIRMED_SERVICES,
@@ -58,7 +59,7 @@ const STORE_FILE = path.join(DATA_DIR, 'store.json');
 const ADMIN_CLAIM_FILE = path.join(DATA_DIR, 'admin-claim.json');
 const META_CREDS_FILE = path.join(DATA_DIR, 'meta-creds.json');
 
-const CURRENT_CATALOG_VERSION = 2;
+const CURRENT_CATALOG_VERSION = 4;
 const CATALOG_PROPERTIES = catalogPropertiesData as PropertyListing[];
 
 function createDefaultStore(): ServerDataStore {
@@ -67,7 +68,7 @@ function createDefaultStore(): ServerDataStore {
     settings: { ...DEFAULT_SITE_SETTINGS },
     auditItems: INITIAL_AUDIT_ITEMS.map((item) => ({ ...item })),
     socialAccount: { ...INITIAL_SOCIAL_ACCOUNT },
-    instagramMedia: [],
+    instagramMedia: DEFAULT_INSTAGRAM_POSTS.map((item) => ({ ...item })),
     instagramSyncLogs: [],
     properties: CATALOG_PROPERTIES.map((item) => ({ ...item })),
     services: INITIAL_CONFIRMED_SERVICES.map((item) => ({ ...item })),
@@ -95,13 +96,29 @@ function canWriteLocalFs(): boolean {
 }
 
 function ensureCatalogCurrent(store: ServerDataStore): ServerDataStore {
-  if (store.catalogVersion === CURRENT_CATALOG_VERSION) {
+  if (
+    store.catalogVersion === CURRENT_CATALOG_VERSION &&
+    Array.isArray(store.properties) &&
+    store.properties.length >= CATALOG_PROPERTIES.length
+  ) {
     return store;
   }
+  const catalogIds = new Set(CATALOG_PROPERTIES.map((item) => item.id));
+  const customManualProperties = (store.properties || []).filter(
+    (p) => p.origin !== 'institutional' && !catalogIds.has(p.id)
+  );
+  const hasLegacyIgPlaceholders =
+    !Array.isArray(store.instagramMedia) ||
+    store.instagramMedia.length === 0 ||
+    store.instagramMedia.some((m) => m.mediaUrl.startsWith('/src/assets/images/'));
+
   const merged: ServerDataStore = {
     ...store,
     catalogVersion: CURRENT_CATALOG_VERSION,
-    properties: CATALOG_PROPERTIES.map((item) => ({ ...item })),
+    instagramMedia: hasLegacyIgPlaceholders
+      ? DEFAULT_INSTAGRAM_POSTS.map((item) => ({ ...item }))
+      : store.instagramMedia,
+    properties: [...customManualProperties, ...CATALOG_PROPERTIES.map((item) => ({ ...item }))],
   };
   saveStore(merged);
   return merged;
@@ -137,7 +154,7 @@ export function saveStore(store: ServerDataStore): void {
     return;
   }
   try {
-    fs.writeFileSync(STORE_FILE, JSON.stringify(store, null, 2), 'utf-8');
+    fs.writeFileSync(STORE_FILE, JSON.stringify(store), 'utf-8');
   } catch {
     // Read-only filesystem in serverless runtime; keep in-memory
   }
