@@ -1,0 +1,442 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1 / Phase 4: Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core helper primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    // Pure token-based admin check (safe for allow list without get/exists)
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'juniorwebcode@gmail.com';
+    }
+
+    // Full admin check for single-document operations
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isBoundedStringArray(data, key, maxItems, maxItemLen) {
+      return !(key in data) || (
+        data[key] is list &&
+        data[key].size() <= maxItems &&
+        (data[key].size() == 0 || (data[key][0] is string && data[key][0].size() <= maxItemLen))
+      );
+    }
+
+    // Entity validation blueprints
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'role', 'createdAt']) &&
+        isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 180 &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll(['id', 'brandName', 'instagramHandle', 'heroTitle', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id', 'brandName', 'instagramHandle', 'tagline', 'bioSummary',
+          'whatsappNumber', 'whatsappUrl', 'contactEmail', 'creci', 'region',
+          'heroTitle', 'heroSubtitle', 'heroImageUrl', 'primaryColor', 'accentColor',
+          'seoTitle', 'seoDescription', 'lgpdNotice', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.brandName is string && data.brandName.size() >= 2 && data.brandName.size() <= 120 &&
+        data.instagramHandle is string && data.instagramHandle.size() >= 2 && data.instagramHandle.size() <= 64 &&
+        data.heroTitle is string && data.heroTitle.size() >= 2 && data.heroTitle.size() <= 160 &&
+        isOptionalString(data, 'tagline', 180) &&
+        isOptionalString(data, 'bioSummary', 600) &&
+        isOptionalString(data, 'whatsappNumber', 32) &&
+        isOptionalString(data, 'whatsappUrl', 240) &&
+        isOptionalString(data, 'contactEmail', 180) &&
+        isOptionalString(data, 'creci', 48) &&
+        isOptionalString(data, 'region', 120) &&
+        isOptionalString(data, 'heroSubtitle', 400) &&
+        isOptionalString(data, 'heroImageUrl', 500) &&
+        isOptionalString(data, 'primaryColor', 16) &&
+        isOptionalString(data, 'accentColor', 16) &&
+        isOptionalString(data, 'seoTitle', 120) &&
+        isOptionalString(data, 'seoDescription', 240) &&
+        isOptionalString(data, 'lgpdNotice', 600) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAuditItem(data) {
+      return data.keys().hasAll(['id', 'label', 'status', 'publicVisible', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'label', 'category', 'status', 'value', 'source', 'publicVisible', 'updatedAt']) &&
+        isValidId(data.id) &&
+        data.label is string && data.label.size() >= 2 && data.label.size() <= 120 &&
+        data.status in ['CONFIRMADO', 'NAO_CONFIRMADO', 'NAO_DISPONIVEL'] &&
+        data.publicVisible is bool &&
+        isOptionalString(data, 'category', 60) &&
+        isOptionalString(data, 'value', 400) &&
+        isOptionalString(data, 'source', 160) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidInstagramMedia(data) {
+      return data.keys().hasAll(['id', 'igId', 'mediaType', 'permalink', 'featured', 'visible', 'origin', 'importedAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id', 'igId', 'mediaType', 'mediaUrl', 'thumbnailUrl', 'permalink',
+          'caption', 'timestamp', 'username', 'childrenUrls', 'featured',
+          'visible', 'origin', 'importedAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.igId) &&
+        data.mediaType in ['IMAGE', 'VIDEO', 'CAROUSEL_ALBUM', 'REEL', 'UNAVAILABLE'] &&
+        data.permalink is string && data.permalink.size() >= 8 && data.permalink.size() <= 500 &&
+        data.featured is bool &&
+        data.visible is bool &&
+        data.origin == 'instagram_imported' &&
+        isOptionalString(data, 'mediaUrl', 1000) &&
+        isOptionalString(data, 'thumbnailUrl', 1000) &&
+        isOptionalString(data, 'caption', 2500) &&
+        isOptionalString(data, 'timestamp', 64) &&
+        isOptionalString(data, 'username', 64) &&
+        isBoundedStringArray(data, 'childrenUrls', 10, 1000) &&
+        data.importedAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSyncLog(data) {
+      return data.keys().hasAll(['id', 'status', 'importedCount', 'updatedCount', 'skippedCount', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'status', 'importedCount', 'updatedCount', 'skippedCount', 'errorMessage', 'triggeredBy', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.status in ['success', 'partial', 'error', 'disconnected'] &&
+        data.importedCount is int &&
+        data.updatedCount is int &&
+        data.skippedCount is int &&
+        isOptionalString(data, 'errorMessage', 500) &&
+        isOptionalString(data, 'triggeredBy', 180) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSocialAccount(data) {
+      return data.keys().hasAll(['id', 'platform', 'connectionState', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'platform', 'username', 'igAccountId', 'connectionState', 'permissions', 'tokenExpiresAt', 'lastSyncAt', 'lastError', 'updatedAt']) &&
+        isValidId(data.id) &&
+        data.platform == 'instagram' &&
+        data.connectionState in ['disconnected', 'connected', 'token_expired', 'permission_error', 'rate_limited', 'auth_error'] &&
+        isOptionalString(data, 'username', 64) &&
+        isOptionalString(data, 'igAccountId', 128) &&
+        isBoundedStringArray(data, 'permissions', 12, 80) &&
+        isOptionalString(data, 'tokenExpiresAt', 64) &&
+        isOptionalString(data, 'lastSyncAt', 64) &&
+        isOptionalString(data, 'lastError', 400) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidProperty(data) {
+      return data.keys().hasAll(['id', 'title', 'city', 'propertyType', 'origin', 'approved', 'published', 'featured', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id', 'code', 'title', 'neighborhood', 'city', 'propertyType', 'priceLabel',
+          'areaLabel', 'bedrooms', 'bathrooms', 'parking', 'description', 'highlights',
+          'imageUrl', 'miniImageUrl', 'galleryUrls', 'videoUrl',
+          'permalink', 'origin', 'approved', 'published', 'featured', 'createdBy',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isOptionalString(data, 'code', 32) &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 160 &&
+        data.city is string && data.city.size() >= 2 && data.city.size() <= 80 &&
+        data.propertyType in ['casa_condominio', 'casa_terrea', 'terreno', 'sobrado', 'apartamento', 'chacara', 'comercial', 'outro'] &&
+        data.origin in ['manual', 'instagram_imported', 'institutional', 'team', 'ai_assisted'] &&
+        data.approved is bool &&
+        data.published is bool &&
+        data.featured is bool &&
+        isOptionalString(data, 'neighborhood', 120) &&
+        isOptionalString(data, 'priceLabel', 80) &&
+        isOptionalString(data, 'areaLabel', 60) &&
+        isOptionalString(data, 'bedrooms', 16) &&
+        isOptionalString(data, 'bathrooms', 16) &&
+        isOptionalString(data, 'parking', 16) &&
+        isOptionalString(data, 'description', 2000) &&
+        isBoundedStringArray(data, 'highlights', 8, 120) &&
+        isOptionalString(data, 'imageUrl', 800) &&
+        isOptionalString(data, 'miniImageUrl', 800) &&
+        isBoundedStringArray(data, 'galleryUrls', 80, 800) &&
+        isOptionalString(data, 'videoUrl', 800) &&
+        isOptionalString(data, 'permalink', 500) &&
+        isOptionalString(data, 'createdBy', 180) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidService(data) {
+      return data.keys().hasAll(['id', 'title', 'summary', 'orderIndex', 'origin', 'approved', 'published', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'title', 'summary', 'region', 'orderIndex', 'origin', 'approved', 'published', 'updatedAt']) &&
+        isValidId(data.id) &&
+        data.title is string && data.title.size() >= 3 && data.title.size() <= 120 &&
+        data.summary is string && data.summary.size() >= 5 && data.summary.size() <= 500 &&
+        data.orderIndex is int &&
+        data.origin in ['manual', 'institutional', 'team', 'ai_assisted'] &&
+        data.approved is bool &&
+        data.published is bool &&
+        isOptionalString(data, 'region', 120) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidGalleryAsset(data) {
+      return data.keys().hasAll(['id', 'title', 'category', 'mediaType', 'url', 'origin', 'published', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'title', 'category', 'mediaType', 'url', 'originalName', 'origin', 'uploadedBy', 'published', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 140 &&
+        data.category is string && data.category.size() >= 2 && data.category.size() <= 60 &&
+        data.mediaType in ['image', 'video'] &&
+        data.url is string && data.url.size() >= 5 && data.url.size() <= 1000 &&
+        data.origin in ['manual', 'institutional', 'team', 'vercel_blob'] &&
+        data.published is bool &&
+        isOptionalString(data, 'originalName', 200) &&
+        isOptionalString(data, 'uploadedBy', 180) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidTestimonial(data) {
+      return data.keys().hasAll(['id', 'authorName', 'quote', 'authorized', 'published', 'origin', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'authorName', 'contextLabel', 'quote', 'authorized', 'published', 'origin', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 100 &&
+        data.quote is string && data.quote.size() >= 5 && data.quote.size() <= 600 &&
+        data.authorized is bool &&
+        data.published is bool &&
+        data.origin in ['manual', 'team'] &&
+        isOptionalString(data, 'contextLabel', 120) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidLead(data) {
+      return data.keys().hasAll(['id', 'name', 'phone', 'interest', 'lgpdConsent', 'status', 'origin', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'name', 'phone', 'email', 'interest', 'message', 'propertyId', 'lgpdConsent', 'status', 'origin', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        data.phone is string && data.phone.size() >= 8 && data.phone.size() <= 32 &&
+        data.interest is string && data.interest.size() >= 2 && data.interest.size() <= 120 &&
+        data.lgpdConsent is bool &&
+        data.status in ['new', 'contacted', 'qualified', 'archived'] &&
+        data.origin in ['public_form', 'whatsapp_intent'] &&
+        isOptionalString(data, 'email', 180) &&
+        isOptionalString(data, 'message', 1200) &&
+        isOptionalString(data, 'propertyId', 128) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAiDraft(data) {
+      return data.keys().hasAll(['id', 'targetType', 'title', 'content', 'origin', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'targetType', 'title', 'content', 'origin', 'status', 'createdBy', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.targetType in ['institutional_text', 'seo_meta', 'service_description', 'campaign_draft'] &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 140 &&
+        data.content is string && data.content.size() >= 5 && data.content.size() <= 2500 &&
+        data.origin == 'ai_assisted' &&
+        data.status in ['pending_approval', 'approved', 'rejected'] &&
+        isOptionalString(data, 'createdBy', 180) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['id', 'action', 'targetCollection', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'action', 'targetCollection', 'targetId', 'actorEmail', 'details', 'createdAt']) &&
+        isValidId(data.id) &&
+        data.action is string && data.action.size() >= 2 && data.action.size() <= 100 &&
+        data.targetCollection is string && data.targetCollection.size() >= 2 && data.targetCollection.size() <= 64 &&
+        isOptionalString(data, 'targetId', 128) &&
+        isOptionalString(data, 'actorEmail', 180) &&
+        isOptionalString(data, 'details', 500) &&
+        data.createdAt is timestamp;
+    }
+
+    // Connection check document (single-document get only)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Admin registry
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(adminId) && isAdmin() && isValidAdminUser(incoming()) && incoming().createdAt == request.time;
+      allow update: if isValidId(adminId) && isAdmin() && isValidAdminUser(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(adminId) && isBootstrappedAdmin();
+    }
+
+    // Public settings
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if isBootstrappedAdmin() || resource.data.id == 'site';
+      allow create: if isValidId(settingId) && isAdmin() && isValidSiteSettings(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(settingId) && isAdmin() && isValidSiteSettings(incoming()) && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'brandName', 'instagramHandle', 'tagline', 'bioSummary', 'whatsappNumber',
+          'whatsappUrl', 'contactEmail', 'creci', 'region', 'heroTitle', 'heroSubtitle',
+          'heroImageUrl', 'primaryColor', 'accentColor', 'seoTitle', 'seoDescription',
+          'lgpdNotice', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // Instagram profile audit records
+    match /instagramAudit/{auditId} {
+      allow get: if isValidId(auditId) && (existing().publicVisible == true || isAdmin());
+      allow list: if isBootstrappedAdmin() || resource.data.publicVisible == true;
+      allow create: if isValidId(auditId) && isAdmin() && isValidAuditItem(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(auditId) && isAdmin() && isValidAuditItem(incoming()) && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['label', 'category', 'status', 'value', 'source', 'publicVisible', 'updatedAt']);
+      allow delete: if isValidId(auditId) && isAdmin();
+    }
+
+    // Official imported Instagram posts (deduplicated by igId)
+    match /instagramMedia/{mediaId} {
+      allow get: if isValidId(mediaId) && (existing().visible == true || isAdmin());
+      allow list: if isBootstrappedAdmin() || resource.data.visible == true;
+      allow create: if isValidId(mediaId) && isAdmin() && isValidInstagramMedia(incoming()) &&
+        incoming().importedAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(mediaId) && isAdmin() && isValidInstagramMedia(incoming()) &&
+        incoming().igId == existing().igId &&
+        incoming().origin == existing().origin &&
+        incoming().importedAt == existing().importedAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'mediaType', 'mediaUrl', 'thumbnailUrl', 'permalink', 'caption',
+          'timestamp', 'username', 'childrenUrls', 'featured', 'visible', 'updatedAt'
+        ]);
+      allow delete: if isValidId(mediaId) && isAdmin();
+    }
+
+    // Sync logs (Admin only)
+    match /instagramSyncLogs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(logId) && isAdmin() && isValidSyncLog(incoming()) && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(logId) && isAdmin();
+    }
+
+    // Social account metadata (Admin only)
+    match /socialAccounts/{accountId} {
+      allow get: if isValidId(accountId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(accountId) && isAdmin() && isValidSocialAccount(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(accountId) && isAdmin() && isValidSocialAccount(incoming()) && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'username', 'igAccountId', 'connectionState', 'permissions', 'tokenExpiresAt',
+          'lastSyncAt', 'lastError', 'updatedAt'
+        ]);
+      allow delete: if isValidId(accountId) && isAdmin();
+    }
+
+    // Curated real estate properties
+    match /properties/{propertyId} {
+      allow get: if isValidId(propertyId) && ((existing().approved == true && existing().published == true) || isAdmin());
+      allow list: if isBootstrappedAdmin() || (resource.data.approved == true && resource.data.published == true);
+      allow create: if isValidId(propertyId) && isAdmin() && isValidProperty(incoming()) &&
+        incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(propertyId) && isAdmin() && isValidProperty(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'code', 'title', 'neighborhood', 'city', 'propertyType', 'priceLabel',
+          'areaLabel', 'bedrooms', 'bathrooms', 'parking', 'description', 'highlights',
+          'imageUrl', 'miniImageUrl', 'galleryUrls', 'videoUrl',
+          'permalink', 'origin', 'approved', 'published', 'featured', 'updatedAt'
+        ]);
+      allow delete: if isValidId(propertyId) && isAdmin();
+    }
+
+    // Confirmed brokerage services
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId) && ((existing().approved == true && existing().published == true) || isAdmin());
+      allow list: if isBootstrappedAdmin() || (resource.data.approved == true && resource.data.published == true);
+      allow create: if isValidId(serviceId) && isAdmin() && isValidService(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isValidId(serviceId) && isAdmin() && isValidService(incoming()) && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'summary', 'region', 'orderIndex', 'origin', 'approved', 'published', 'updatedAt']);
+      allow delete: if isValidId(serviceId) && isAdmin();
+    }
+
+    // Own media galleries
+    match /galleries/{galleryId} {
+      allow get: if isValidId(galleryId) && (existing().published == true || isAdmin());
+      allow list: if isBootstrappedAdmin() || resource.data.published == true;
+      allow create: if isValidId(galleryId) && isAdmin() && isValidGalleryAsset(incoming()) && incoming().createdAt == request.time;
+      allow update: if isValidId(galleryId) && isAdmin() && isValidGalleryAsset(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'category', 'mediaType', 'url', 'originalName', 'origin', 'published']);
+      allow delete: if isValidId(galleryId) && isAdmin();
+    }
+
+    // Authorized testimonials
+    match /testimonials/{testimonialId} {
+      allow get: if isValidId(testimonialId) && ((existing().authorized == true && existing().published == true) || isAdmin());
+      allow list: if isBootstrappedAdmin() || (resource.data.authorized == true && resource.data.published == true);
+      allow create: if isValidId(testimonialId) && isAdmin() && isValidTestimonial(incoming()) && incoming().createdAt == request.time;
+      allow update: if isValidId(testimonialId) && isAdmin() && isValidTestimonial(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['authorName', 'contextLabel', 'quote', 'authorized', 'published', 'origin']);
+      allow delete: if isValidId(testimonialId) && isAdmin();
+    }
+
+    // Visitor leads (PII Isolated: public create with LGPD consent, admin-only read/manage)
+    match /leads/{leadId} {
+      allow get: if isValidId(leadId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(leadId) &&
+        isValidLead(incoming()) &&
+        incoming().lgpdConsent == true &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(leadId) && isAdmin() && isValidLead(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'interest', 'message']);
+      allow delete: if isValidId(leadId) && isAdmin();
+    }
+
+    // AI-assisted drafts (Admin only)
+    match /aiDrafts/{draftId} {
+      allow get: if isValidId(draftId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(draftId) && isAdmin() && isValidAiDraft(incoming()) && incoming().createdAt == request.time;
+      allow update: if isValidId(draftId) && isAdmin() && isValidAiDraft(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().origin == existing().origin &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'content', 'status']);
+      allow delete: if isValidId(draftId) && isAdmin();
+    }
+
+    // Audit logs (Admin only, immutable)
+    match /auditLogs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(logId) && isAdmin() && isValidAuditLog(incoming()) && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

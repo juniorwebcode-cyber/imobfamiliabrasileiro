@@ -1,0 +1,6 @@
+{
+  "name": "Vem Com Brasileiro — Família Brasileiro Imóveis",
+  "description": "Plataforma digital oficial da Família Brasileiro Imóveis (@vemcombrasileiro) em Itupeva e Região, com integração oficial ao Instagram, gestão de imóveis, painel administrativo e armazenamento em nuvem.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

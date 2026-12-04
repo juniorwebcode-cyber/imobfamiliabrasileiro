@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/[...slug]" },
+    { "source": "/auth/callback", "destination": "/api/[...slug]" },
+    { "source": "/auth/callback/", "destination": "/api/[...slug]" },
+    { "source": "/sitemap.xml", "destination": "/api/[...slug]" },
+    { "source": "/robots.txt", "destination": "/api/[...slug]" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/instagram-sync",
+      "schedule": "0 0 * * *"
+    }
+  ]
+}

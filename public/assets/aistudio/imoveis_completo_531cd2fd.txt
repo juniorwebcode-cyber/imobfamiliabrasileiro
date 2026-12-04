@@ -1,0 +1,1582 @@
+================================================================================
+EXTRAÇÃO COMPLETA DE IMÓVEIS - andrebrasileiroimoveis.com.br
+Total de imóveis extraídos: 50
+Fonte: https://www.andrebrasileiroimoveis.com.br/imobiliaria/imoveis
+Data da extração: 03/12/2026
+Conteúdo por imóvel: Nome, Código, Preço, Localização, Características (quartos/banheiros/vagas/área),
+Descrição, URL do anúncio e TODAS as URLs das fotos do álbum de imagens de cada imóvel.
+================================================================================
+
+
+======================================================================
+IMÓVEL #1
+======================================================================
+NOME DO IMÓVEL: Condomínio Tupi 1
+CÓDIGO: 2051
+PREÇO: R$ 150 mil
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 1 banheiros | 1 vagas |  m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2051/imoveis/venda-apartamento-2-quartos-jundiai-sp
+
+DESCRIÇÃO:
+Condomínio Tupi 2, localizado no bairro Jardim Tamoio, em Jundiaí-SP. Imóvel com 47m, acesso via escadas, 2 dormitórios, sala, cozinha, área de serviço, banheiro social, quadra, churrasqueira e uma vaga de garagem, escada do meio último andar. Financia pelo minha casa minha vida, renda mínima necessária R$3.500, entrada mínima R$35 mil.Valor R$ 150 milAceita financiamento e FGTS
+
+URLS DAS FOTOS DO ÁLBUM (8 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250730T1430290300-196619045.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250730T1430290300-530429826.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250730T1430310300-432338604.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250730T1430310300-21970810.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250730T1430310300-531695845.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250730T1430310300-2279888.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250730T1430310300-447812439.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250730T1430310300-405536175.jpg
+
+
+======================================================================
+IMÓVEL #2
+======================================================================
+NOME DO IMÓVEL: Condomínio Tupi 2
+CÓDIGO: 2052
+PREÇO: R$ 160 mil
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 1 banheiros | 1 vagas |  m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2050/imoveis/venda-apartamento-2-quartos-jundiai-sp
+
+DESCRIÇÃO:
+Condomínio Tupi 2, localizado no bairro Jardim Tamoio, em Jundiaí-SP. Imóvel com 47m, acesso via escadas, 2 dormitórios, sala, cozinha, área de serviço, banheiro social, quadra, churrasqueira e uma vaga de garagem, escada do meio último andar. Financia pelo minha casa minha vida, renda mínima necessária R$3.500, entrada mínima R$35 mil.Valor R$ 160 milAceita financiamento e FGTS
+
+URLS DAS FOTOS DO ÁLBUM (5 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250730T1424420300-59997018.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250730T1424440300-477568723.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250730T1424440300-962224271.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250730T1424440300-670021412.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250730T1424440300-622992524.jpg
+
+
+======================================================================
+IMÓVEL #3
+======================================================================
+NOME DO IMÓVEL: Casa Térrea Gran Ville Itupeva/Sp
+CÓDIGO: 2049
+PREÇO: R$ 700 mil
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 3 quartos | 3 banheiros | 2 vagas | 300 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2049/imoveis/venda-casa-3-quartos-jundiai-sp
+
+DESCRIÇÃO:
+Estudamos Permuta ate R$700 mil alteração no Valor Casa térrea de esquina no ponto mais alto e nobre do condomínio, ao lado da área verde, pé direito duplo, teto em gesso acartonado rebaixado e com cortineiros, porcelanatos de alta qualidade 81x81 cm cor cinza. Layout distribuído: 03 quartos sendo 01 suítes, a suíte master com chuveiro e pia dupla, sala para 02 ambientes, cozinha social integrada a cozinha gourmet, despensa, banheiro, lavabo, lavanderia e quintal amplo. Garagem para 04 veículos sendo 02 cobertas, parede de vidro com acesso a sala. *Com projetos complementares(Estrutural, hidráulica, elétrica e esgoto 3 Máquinas de Ar condicionado LG inverter Todas as torneiras de água quente e fria. Filtro central pós relógio e 1 caixas d’água de 1000 litros Sistema fotovoltaico com geração de 4,8 kwp e 600W/ mês, alimentando fogão de indução, chuveiros, ar condicionado, iluminação e carro elétrico
+
+URLS DAS FOTOS DO ÁLBUM (16 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1650500300-443489751.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1650570300-503044365.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1651030300-398794295.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1651050300-878112167.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1651110300-491693855.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1651140300-916246425.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1651240300-421819947.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1651290300-230796913.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1651300300-6651650.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1651340300-946653461.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1651370300-863172843.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1651430300-226480867.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1651480300-760678134.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1651570300-827345794.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1651580300-736430083.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1652060300-370655523.jpg
+
+
+======================================================================
+IMÓVEL #4
+======================================================================
+NOME DO IMÓVEL: Chácara no condomínio Outeiro das Flores 2, Cafezal 1 Itupeva
+CÓDIGO: 2048
+PREÇO: R$ 970.000,00
+CIDADE / LOCALIZAÇÃO: Itupeva - SP
+CARACTERÍSTICAS: 3 quartos | 5 banheiros | 4 vagas | 1200 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2048/imoveis/venda-casa-3-quartos-centro-itupeva-sp
+
+DESCRIÇÃO:
+- 2048 Chácara no condomínio Outeiro das Flores 2, Cafezal 1 Itupeva Chácara no condomínio Outeiro das Flores 2, Cafezal 1 Itupeva Chácara no condomínio Outeiro das Flores 2, Cafezal 1. Terreno de 1.200 metros e 290,68 de área construída. 3 dormitórios, sendo suíte master com 2 chuveiros e armários embutidos. 3 banheiros (todos eles com Box de vidro) Sala de visita com lareira, sala de jantar, cozinha, despensa, lavanderia acoplada. Espaço gourmet com churrasqueira,fogão a lenha provençal em Ágata e banheiro. Garagem coberta para 2 carros e descoberta para 4 carros. Espaço verde com diversas arvores frutíferas, horta fechada e suspensa. Condomínio com área recreativa com churrasqueira. Está á 1,7 km do centro.
+
+URLS DAS FOTOS DO ÁLBUM (38 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1541060300-341752365.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547100300-998416783.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547100300-842035216.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1541070300-924009425.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547110300-881890396.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1541080300-953148467.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547110300-694795476.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1541080300-124052387.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547120300-638680772.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1541090300-106078236.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1541090300-522236052.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547120300-827854391.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547120300-63265935.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1541110300-796053493.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547120300-280857193.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1541110300-687328371.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1541110300-686757013.jpg
+  18. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547140300-97056305.jpg
+  19. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1541110300-361413113.jpg
+  20. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547150300-671704024.jpg
+  21. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547150300-662047364.jpg
+  22. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1541110300-782869752.jpg
+  23. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1541120300-505973505.jpg
+  24. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547150300-732114475.jpg
+  25. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1541120300-258619592.jpg
+  26. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547150300-757540743.jpg
+  27. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1541130300-858763996.jpg
+  28. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547150300-186670455.jpg
+  29. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547150300-774211745.jpg
+  30. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1541130300-486979780.jpg
+  31. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1541130300-103843231.jpg
+  32. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547160300-821518497.jpg
+  33. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547160300-968507345.jpg
+  34. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1541130300-61051289.jpg
+  35. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547160300-535573515.jpg
+  36. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1541130300-682415189.jpg
+  37. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547160300-174076132.jpg
+  38. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1547160300-413967607.jpg
+
+
+======================================================================
+IMÓVEL #5
+======================================================================
+NOME DO IMÓVEL: Condomínio Residencial Montes Claros
+CÓDIGO: 2047
+PREÇO: R$ 1.500,00
+CIDADE / LOCALIZAÇÃO: Itupeva - SP
+CARACTERÍSTICAS: 6 quartos | 5 banheiros | 7 vagas | 900 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2047/imoveis/venda-casa-6-quartos-jardim-sao-camilo-itupeva-sp
+
+DESCRIÇÃO:
+- 2047 - Extremamente iluminada e muito bem arejada, pensada para o bem estar da família - ⁠Living Ampliado de 66m2 em pé direito duplo: com balcão de 2 metros para cozinhar, lareira de tripla combustão (não faz fumaça internamente e tem 200% melhor eficiência) - ⁠Móveis planejados de alto padrão: cozinha, quartos com armários muito espaçosos, área gourmet, closet, banheiros - ⁠Toda a casa com pisos e revestimentos de altíssimo padrão: Porcelanatos Portinari, Portobello e Ceúsa, Pisos Vinílicos nos quartos e escritórios, metais e louças DECA com 10 anos de garantia, portas Pormade. - ⁠Boiler de Aquecimento Solar de 500 litros e de Alta Pressão - ⁠sistema de captação de chuvas para armazenamento de 3000 litros para irrigação externa. - ⁠Vista privilegiada ao Por do Sol e para Área de Preservação Permanente
+
+URLS DAS FOTOS DO ÁLBUM (47 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528010300-888802734.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530360300-12807176.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528010300-273932877.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530360300-479342794.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528020300-219671470.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530370300-101091924.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528020300-437669950.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530370300-707481525.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530380300-651219326.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528060300-118152999.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530380300-892525307.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528070300-317867364.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530380300-882601646.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528080300-531913345.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530390300-69136982.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528080300-632796478.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528110300-628383453.jpg
+  18. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530420300-968759585.jpg
+  19. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530420300-934219294.jpg
+  20. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528110300-585410355.jpg
+  21. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528110300-413720936.jpg
+  22. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530420300-435620477.jpg
+  23. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528110300-809662608.jpg
+  24. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530420300-936376957.jpg
+  25. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530430300-837902878.jpg
+  26. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528130300-147168533.jpg
+  27. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530430300-669014646.jpg
+  28. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528130300-63445759.jpg
+  29. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528140300-797145630.jpg
+  30. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530430300-602215042.jpg
+  31. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528140300-332537149.jpg
+  32. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530430300-28131828.jpg
+  33. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528140300-493232229.jpg
+  34. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530430300-333080838.jpg
+  35. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528140300-443654601.jpg
+  36. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530430300-666205463.jpg
+  37. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530440300-850450086.jpg
+  38. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528140300-256480726.jpg
+  39. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528150300-350427456.jpg
+  40. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530460300-470990426.jpg
+  41. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528150300-290611730.jpg
+  42. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530460300-230147480.jpg
+  43. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528150300-490019984.jpg
+  44. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530460300-154874636.jpg
+  45. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1530460300-905965627.jpg
+  46. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528150300-324486158.jpg
+  47. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1528160300-626892745.jpg
+
+
+======================================================================
+IMÓVEL #6
+======================================================================
+NOME DO IMÓVEL: Condomínio Tupi 2
+CÓDIGO: 2052
+PREÇO: R$ 150 mil
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 1 banheiros | 1 vagas | 47 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2046/imoveis/venda-apartamento-2-quartos-jardim-tupi-jundiai-sp
+
+DESCRIÇÃO:
+Condomínio Tupi 2, localizado no bairro Jardim Tamoio, em Jundiaí-SP. Imóvel com 47m, acesso via escadas, 2 dormitórios, sala, cozinha, área de serviço, banheiro social, quadra, churrasqueira e uma vaga de garagem, escada do meio último andar. Financia pelo minha casa minha vida, renda mínima necessária R$3.500, entrada mínima R$35 mil.Valor R$ 150 milAceita financiamento e FGTS
+
+URLS DAS FOTOS DO ÁLBUM (6 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1505490300-755216571.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1505490300-210383222.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1505500300-287933754.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1505500300-202327823.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1505510300-306958465.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1505510300-929939173.jpg
+
+
+======================================================================
+IMÓVEL #7
+======================================================================
+NOME DO IMÓVEL: Casa Bairro Residencial tosi Itupeva
+CÓDIGO: 2045
+PREÇO: R$ 700 mil
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 3 quartos | 4 banheiros | 2 vagas | 160 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2045/imoveis/venda-casa-3-quartos-jundiai-sp
+
+DESCRIÇÃO:
+Casa no bairro Tosi em Itupeva Estudamos permuta de terreno ou apartamento3 quartos com 2 suítes 1 closet Sala em conceito aberto com a integração com cozinha Lavanderia Espaço para churrasqueira com área para colocar uma piscina ou Spa.Garagem para 2 carros Terreno de 250 metrosConstrução 160 metro de área construida
+
+URLS DAS FOTOS DO ÁLBUM (56 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1452210300-620756793.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1455530300-670529620.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1456000300-66415999.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1452300300-980037869.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1452350300-4201757.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1456050300-636972716.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1452380300-524751052.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1456090300-291037569.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1452430300-559241434.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1456140300-702535068.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1456170300-495487046.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1452490300-900913543.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1452520300-252748293.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1456250300-586765125.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1456300300-375666216.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1452590300-810694944.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1456340300-443211684.jpg
+  18. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1453050300-81882687.jpg
+  19. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1456350300-445244455.jpg
+  20. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1453090300-997932473.jpg
+  21. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1453160300-152604395.jpg
+  22. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1456390300-805357100.jpg
+  23. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1453190300-337912518.jpg
+  24. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1456460300-58644818.jpg
+  25. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1453240300-618731030.jpg
+  26. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1456490300-258350837.jpg
+  27. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1456550300-334627065.jpg
+  28. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1453260300-880207478.jpg
+  29. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1453300300-202129728.jpg
+  30. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1456590300-655359407.jpg
+  31. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1457040300-607159749.jpg
+  32. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1453350300-479572811.jpg
+  33. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1453400300-314854435.jpg
+  34. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1457090300-58944113.jpg
+  35. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1453440300-395583630.jpg
+  36. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1457150300-568455700.jpg
+  37. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1453530300-657989018.jpg
+  38. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1457200300-553723401.jpg
+  39. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1457230300-955333957.jpg
+  40. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1453550300-267122202.jpg
+  41. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1457290300-936617181.jpg
+  42. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1454010300-655004424.jpg
+  43. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1454070300-96062256.jpg
+  44. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1457340300-40442805.jpg
+  45. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1457390300-729016537.jpg
+  46. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1454120300-783086605.jpg
+  47. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1457430300-509573988.jpg
+  48. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1454190300-515941534.jpg
+  49. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1457480300-854921636.jpg
+  50. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1454210300-273991282.jpg
+  51. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1454430300-997624079.jpg
+  52. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1457500300-155166288.jpg
+  53. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1455080300-273388802.jpg
+  54. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1457580300-772863967.jpg
+  55. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1455130300-481438741.jpg
+  56. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1458030300-770187954.jpg
+
+
+======================================================================
+IMÓVEL #8
+======================================================================
+NOME DO IMÓVEL: Casa Bairro Jardim Sarapiranga, Medeiros Jundiaí, SP
+CÓDIGO: 2044
+PREÇO: R$ 920.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 3 quartos | 4 banheiros | 2 vagas | 170 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2044/imoveis/venda-casa-3-quartos-jardim-sarapiranga-jundiai-sp
+
+DESCRIÇÃO:
+Sobrado de 3 dormitórios, todos com sacada, sendo 1 suíte com ar condicionado/planejados/ banheira de hidromassagem .1 banheiro social e 1 lavaboSala de estar Ampla: Um espaço generoso para receber amigos e familiares. Cozinha Americana integrada à sala de jantar, possuí planejados, coifa e uma despensa.Lavanderia possui planejado.Área Gourmet com planejados, churrasqueira.Piscina com aquecedor solarGaragem para 2 carros com portão eletrônico.Piso inferior de porcelanatoPiso superior laminadoesc…
+
+URLS DAS FOTOS DO ÁLBUM (42 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424340300-805662070.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424350300-139029234.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424360300-599633549.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424370300-331331548.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424370300-442324364.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424370300-509616711.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424370300-515358145.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424380300-313996081.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424380300-969730488.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424380300-692905708.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424380300-677197821.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424410300-369033899.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424410300-374207083.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424410300-288634280.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424420300-385147789.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424420300-912623368.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424420300-287702355.jpg
+  18. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424420300-310378741.jpg
+  19. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424430300-245808191.jpg
+  20. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424430300-353793397.jpg
+  21. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424440300-846325875.jpg
+  22. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424440300-311222149.jpg
+  23. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424440300-472823108.jpg
+  24. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424440300-551110577.jpg
+  25. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424440300-278009301.jpg
+  26. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424440300-334970822.jpg
+  27. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424450300-981577971.jpg
+  28. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424450300-675327538.jpg
+  29. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424450300-509839054.jpg
+  30. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424450300-884040947.jpg
+  31. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424450300-657437731.jpg
+  32. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424450300-498317903.jpg
+  33. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424460300-442493525.jpg
+  34. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424480300-492319340.jpg
+  35. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424480300-327686917.jpg
+  36. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424480300-763579789.jpg
+  37. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424480300-382131436.jpg
+  38. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424480300-130239496.jpg
+  39. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424490300-682440786.jpg
+  40. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424490300-599193931.jpg
+  41. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424490300-231163945.jpg
+  42. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20250717T1424490300-629288435.jpg
+
+
+======================================================================
+IMÓVEL #9
+======================================================================
+NOME DO IMÓVEL: Apartamento Residencial Beluno
+CÓDIGO: 2043
+PREÇO: R$ 390.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 1 banheiros | 1 vagas | 50 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2043/imoveis/venda-apartamento-2-quartos-jardim-tamoio-jundiai-sp
+
+DESCRIÇÃO:
+Condomínio Beluno, localizado no bairro Vila Nambi em Jundiaí SP. Imóvel a 5 minutos do centro da cidade, com 50m2, andar térreo, apartamento com dois dormitórios sendo um deles planejado, sala ampla dois ambientes com sacada, cozinha toda planejada e área de serviço. Banheiro social com acessibilidade a idosos e cadeirante.Valor R$ 390.000,00Aceita financiamento e FGTS
+
+URLS DAS FOTOS DO ÁLBUM (16 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240827T1622580300-873958817.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240827T1622570300-345579517.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240827T1622580300-424110680.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240827T1622580300-977097546.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240827T1622590300-541389190.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240827T1622590300-272152211.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240827T1622590300-857938896.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240827T1623000300-725023527.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240827T1623000300-976691317.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240827T1623010300-711209531.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240827T1623010300-782983842.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240827T1623010300-918689917.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240827T1623010300-661153620.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240827T1623010300-294238811.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240827T1623020300-343290176.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240827T1623020300-817365147.jpg
+
+
+======================================================================
+IMÓVEL #10
+======================================================================
+NOME DO IMÓVEL: Cond Novo Horizonte III
+CÓDIGO: 2042
+PREÇO: R$ 260.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 1 banheiros | 1 vagas | 45 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2042/imoveis/venda-apartamento-2-quartos-jardim-novo-horizonte-jundiai-sp
+
+DESCRIÇÃO:
+Condomínio: Novo HorizonteApartamento 45m²- 2 Dormitórios, com guarda-roupas e camas;- Banheiro;- Sala ampla para dois ambientes com sofá cama, tv de 32 pol,mesa para 4 lugares;-Cozinha com armário completo,geladeira Consul Inox 320 Litros,fogão Consul Inox 4 bocas + Depurador de ar,microondas seminovo LG 28 Litro.- Área de serviço com lavadoura de roupas Eletrolux;- 1 Vaga de garagem;Apartamento totalmente mobilado, com ventilador de teto nos quartos e sala.Excelente Localização.Valor R$ 260.00…
+
+URLS DAS FOTOS DO ÁLBUM (7 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240801T0958420300-844983682.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240801T0958420300-393457681.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240801T0958420300-266917226.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240801T0958430300-398764525.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240801T0958440300-786931386.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240801T0958440300-791513491.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240801T0958440300-39395814.jpg
+
+
+======================================================================
+IMÓVEL #11
+======================================================================
+NOME DO IMÓVEL: Apartamento Condominio Atmosphera Jundiaí/Sp
+CÓDIGO: 2601
+PREÇO: R$ 615.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 2 banheiros | 2 vagas | 76 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2041/imoveis/venda-apartamento-2-quartos-jardim-ermida-i-jundiai-sp
+
+DESCRIÇÃO:
+- 2601 Apartamento Condominio Atmosphera Jundiaí/Sp Apartamento Condominio Atmosphera Jundiaí/Sp Apartamento em andar alto, NOVO, nunca habitado, sol da manhã, 2 quartos sendo 01 suíte, sala para 02 ambientes, com sala ampliada, com opção de 3º. dormitório (planta reversível), varanda gourmet, cozinha, banheiro, lavanderia e 02 vaga de garagem coberta. Condomínio Atmosphera, próximo a Serra do Japi, com área de lazer completa com: salão de festas adulto e infantil, academia, brinquedoteca, 7 quiosques com churrasqueiras e forno a lenha, 4 quadras esportivas, 2 playgrounds, fitness, cinema com 24 cadeiras, lan house, sauna seca e úmida, piscina adulto Aquecida, infantil, de biribol e uma com raias de 25m², Elevador, Segurança 24h, Portaria, Permitido animais.
+
+URLS DAS FOTOS DO ÁLBUM (15 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1858180300-451284231.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1858180300-467554055.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1858180300-832448938.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1858180300-674963958.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1858190300-367244501.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1858190300-970611816.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1858190300-304559937.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1858200300-129462550.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1858200300-842419235.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1858200300-600535683.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1858200300-838458490.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1858200300-983967389.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1858240300-340479908.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1858250300-18170793.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1858250300-2154151.jpg
+
+
+======================================================================
+IMÓVEL #12
+======================================================================
+NOME DO IMÓVEL: TERRENO VISTAS JUNDIAÍ JUNDIAÍ/SP
+CÓDIGO: 2040
+PREÇO: R$ 371 mil
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS:  quartos |  banheiros |  vagas | 259 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2040/imoveis/venda-terreno-bairro-da-agua-fria-jundiai-sp
+
+DESCRIÇÃO:
+Terreno 259 m² plano, vista livre para a mata e a Cidade.Fundos para área verde.Ponto alto do loteamento.# Esse loteamento é aberto, podendo ser fechado pelos moradores #Localizado em região estratégica da cidade, com fácil acesso às Rodovias Anhanguera e Bandeirantes, próximo a supermercados, hortifrutis, farmácias, padaria, lavanderia, academias, restaurantes, entre outros comérciosVALOR DE VENDA: R$ 371milAceita financiamento*Sujeito a disponibilidade e alteração de valor. Consulte!Agende sua…
+
+URLS DAS FOTOS DO ÁLBUM (2 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1855310300-350207375.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1855310300-670720846.jpg
+
+
+======================================================================
+IMÓVEL #13
+======================================================================
+NOME DO IMÓVEL: CASA SOBRADO HORTO SANTO ANTONIO JUNDIAI / SP
+CÓDIGO: 2623
+PREÇO: R$ 920 mil
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 4 quartos | 4 banheiros | 2 vagas | 167 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2039/imoveis/venda-casa-4-quartos-horto-santo-antonio-jundiai-sp
+
+DESCRIÇÃO:
+- 2623 CASA SOBRADO HORTO SANTO ANTONIO JUNDIAI / SP CASA SOBRADO HORTO SANTO ANTONIO JUNDIAI / SP Casa estilo sobrado, com 167m², contendo 4 dormitórios, sendo 2 suítes, sala, cozinha, 2 banheiros, área de serviço, churrasqueira e vaga para 2 veículos. *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (7 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1853550300-600545374.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1853550300-916791257.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1853560300-860866986.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1853560300-481060661.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1853560300-741594685.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1853570300-541769898.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1853570300-695898595.jpg
+
+
+======================================================================
+IMÓVEL #14
+======================================================================
+NOME DO IMÓVEL: CASA JD CORAÇÃO DE JESUS JUNDIAÍ/SP
+CÓDIGO: 2622
+PREÇO: R$ 785.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 3 banheiros | 2 vagas | 151 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2038/imoveis/venda-casa-2-quartos-jardim-sagrado-coracao-de-jesus-jundiai-sp
+
+DESCRIÇÃO:
+- 2622 Casa no bairro Colônia, com 151m², contendo 2 dormitórios, sendo 1 suíte com ar condicionado, sala, cozinha, 3 banheiros, sendo 1 na área de lazer, lavanderia, churrasqueira, jacuzi para ate 6 pessoas e vaga coberta para 2 veículos. Casa possui móveis planejados e porcelanato em todos os ambientes. Ótima localização, rua tranquila e sem saída, próximo a igreja católica da Colônia, com Padarias e mercados próximos. Estuda permuta por apartamento de menor ou valor igual *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (9 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1852490300-940127964.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1852500300-706424537.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1852500300-565017085.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1852500300-397033723.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1852510300-943186405.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1852510300-457485066.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1852510300-661848209.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1852510300-140909550.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1852510300-17989223.jpg
+
+
+======================================================================
+IMÓVEL #15
+======================================================================
+NOME DO IMÓVEL: TERRENO RESIDENCIAL DOS LAGOS ITUPEVA/SP
+CÓDIGO: 2621
+PREÇO: R$ 721.000,00
+CIDADE / LOCALIZAÇÃO: Itupeva - SP
+CARACTERÍSTICAS:  quartos |  banheiros |  vagas | 1306 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2037/imoveis/venda-terreno-em-condominio-residencial-dos-lagos-itupeva-sp
+
+DESCRIÇÃO:
+- 2621 Terreno 1306m² com leve aclive, de esquina. Possui um projeto com 409m² de área construída, aproveitando a movimentação de terra do próprio lote para ter um projeto de casa térrea ampla, arejada e com todo conforto de 4 suites, escritorio amplo com acesso separado, piscina com borda infinita, campo, churrasqueira, pomar e uma deslumbrante vista para os lagos. Projeto Estrutural, Elétrico, hidráulico, Sondagem do solo e Altimetria já feitos. Para os momentos de lazer o condomínio oferece pista de caminha, muita área verde, 3 lagos, quiosques com churrasqueira, quadras de vôlei, tênis e poliesportiva e ampla academia.
+
+URLS DAS FOTOS DO ÁLBUM (4 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1851410300-32039095.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1851410300-785930539.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1851410300-765972975.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1851430300-757257796.jpg
+
+
+======================================================================
+IMÓVEL #16
+======================================================================
+NOME DO IMÓVEL: CASA CONDOMÍNIO VILAS DE JUNDIAÍ/SP
+CÓDIGO: 2620
+PREÇO: R$ 731.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 3 quartos | 2 banheiros | 2 vagas | 100 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2036/imoveis/venda-casa-em-condominio-3-quartos-condominio-vila-de-jundiai-jundiai-sp
+
+DESCRIÇÃO:
+Casa de 100m², com 3 dormitórios sendo 1 suíte, sala, cozinha, 2 banheiros, área de serviço e vaga para 2 carros.Próximo ao centro da cidade, saída para principais rodovias de São Paulo. Vista para serra do Japi.VALOR DE VENDA: R$ 731.000,00Aceita Financiamento Estuda Permuta*Sujeito a disponibilidade e alteração de valor. Consulte!Agende sua visita!
+
+URLS DAS FOTOS DO ÁLBUM (20 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850360300-276922609.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850360300-77223762.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850360300-939415890.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850360300-882648946.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850360300-509033153.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850370300-901667061.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850370300-758580763.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850370300-174113516.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850380300-964380634.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850380300-716997556.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850380300-913661797.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850380300-248228477.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850380300-101217844.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850380300-300638249.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850380300-670217991.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850390300-546356968.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850390300-343762335.jpg
+  18. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850420300-122315145.jpg
+  19. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850420300-583816746.jpg
+  20. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1850420300-958887756.jpg
+
+
+======================================================================
+IMÓVEL #17
+======================================================================
+NOME DO IMÓVEL: NOVO Sobrado Condomínio Kaza Jundiaí/Sp
+CÓDIGO: 2619
+PREÇO: R$ 742.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 2 banheiros | 2 vagas | 89 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2035/imoveis/venda-casa-em-condominio-2-quartos-cidade-nova-jundiai-sp
+
+DESCRIÇÃO:
+- 2619 Casa em condomínio com 89m², contendo 2 dormitórios sendo 1 suíte, varanda, sala para 2 ambientes, lavabo, cozinha em conceito aberto, lavanderia, e 2 vagas de garagem Quintal com espaço gourmet, corredor lateral Condomínio KAZA, com piscina adulto e infantil, quadras poliesportivas, playground, área para pets, local para SPA, salão de festa e jogos, academia, prainha solarium, gazebo gourmet, segurança 24h. Fotos do projeto Arquitetônico, com previsão de entrega Julho/2024. *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (11 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1849280300-410818486.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1849280300-620402555.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1849280300-77919948.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1849280300-568638458.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1849280300-473879216.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1849290300-546560453.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1849290300-276754195.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1849290300-253908591.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1849290300-370042247.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1849290300-981305229.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1849300300-531676195.jpg
+
+
+======================================================================
+IMÓVEL #18
+======================================================================
+NOME DO IMÓVEL: Casa Térrea Gran Ville Itupeva/Sp
+CÓDIGO: 2618
+PREÇO: R$ 1.277.000,00
+CIDADE / LOCALIZAÇÃO: Itupeva - SP
+CARACTERÍSTICAS: 3 quartos | 3 banheiros | 2 vagas | 153 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2034/imoveis/venda-casa-3-quartos-residencial-girassol-itupeva-sp
+
+DESCRIÇÃO:
+Casa térrea com 153m de área últil, 3 dormitórios sendo 1 suíte com closet, armários nos banheiros, box, chuveiro elétrico, podendo reverter para gás. Sala com pé direito alto, integrada à cozinha estilo americana conceito aberto, moderna, recém decorada, e área gourmet, banheiro social, lavanderia repleta de armários e 4 vagas de garagem. Piscina de alvenaria com hidro e led, banheiro externo Ótimo empreendimento, conta com clube privativo, piscinas, Spa com sauna, quadras (poliesportivas e de tênis) e um campo de futebol gramado, Play Ground, Fitness, Kids Place e Teen Place, sala de jogos e de festas. Segurança e portaria Lugar maravilhoso para unir trabalho, lazer e convívio social em um único projeto, perfeito para quem busca qualidade de vida *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (23 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847440300-551960524.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847440300-61616437.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847440300-155425626.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847450300-749401521.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847450300-763883634.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847450300-529814123.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847460300-21524937.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847460300-448298686.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847460300-786828130.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847460300-110204537.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847460300-691777753.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847460300-92564313.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847460300-770711231.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847470300-323798121.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847470300-438422311.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847470300-98681836.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847470300-688139779.jpg
+  18. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847470300-981521764.jpg
+  19. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847470300-262327079.jpg
+  20. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847470300-3761736.jpg
+  21. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847480300-886598186.jpg
+  22. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847480300-443741391.jpg
+  23. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1847480300-137780034.jpg
+
+
+======================================================================
+IMÓVEL #19
+======================================================================
+NOME DO IMÓVEL: CASA TÉRREA COM EDÍCULA VILA RIO BRANCO JUNDIAÍ
+CÓDIGO: 2617
+PREÇO: R$ 430.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 4 quartos | 2 banheiros | 1 vagas | 157 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2033/imoveis/venda-casa-4-quartos-vila-rio-branco-jundiai-sp
+
+DESCRIÇÃO:
+- 2617 CASA TÉRREA COM EDÍCULA VILA RIO BRANCO JUNDIAÍ CASA TÉRREA COM EDÍCULA VILA RIO BRANCO JUNDIAÍ Casa de 200m², contendo 2 dormitórios, sala, cozinha, 2 banheiros, área de serviço e vaga para 3 veículos. Possui edícula aos fundos com mais 2 dormitórios e um banheiro. Ótima casa térrea de 200 metros á venda na Vila Rio Branco em Jundiaí.(157m² de construção). Casa com ótima localização próximo ao Maxi shopping e principais pontos de Jundiaí. *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (7 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1846150300-635880112.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1846150300-82677198.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1846150300-183612538.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1846160300-785479183.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1846160300-52560440.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1846160300-348425104.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1846170300-637941595.jpg
+
+
+======================================================================
+IMÓVEL #20
+======================================================================
+NOME DO IMÓVEL: APARTAMENTO MYRIAD JUNDIAÍ/SP
+CÓDIGO: 2616
+PREÇO: R$ 370.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 1 banheiros | 1 vagas | 52 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2032/imoveis/venda-apartamento-2-quartos-bosque-dos-jacarandas-jundiai-sp
+
+DESCRIÇÃO:
+Apartamento de 52m², andar mediano, contendo, sala, varanda, cozinha, 1 banheiro, área de serviço e 1 vaga de garagem descoberta. Possui planejados no banheiro e cozinha. O condomínio possui área de lazer completa, portaria 24hr, hall de entrada, academia, brinquedoteca, piscina, playground, quadra poliesportiva, salão de festas e 3 churrasqueira, estacionamento de visitantes e salão de festas logo na entrada, o que facilita o deslocamento dos convidados. Próximo à farmácias, supermercados e padarias.
+
+URLS DAS FOTOS DO ÁLBUM (17 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1845150300-551708791.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1845150300-594070557.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1845150300-187646288.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1845150300-733872662.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1845160300-601273307.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1845160300-95492867.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1845160300-8982601.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1845160300-158168697.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1845170300-33059137.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1845170300-845136043.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1845170300-194056378.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1845170300-118559119.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1845180300-482021252.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1845180300-590307349.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1845180300-355714407.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1845190300-441192954.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1845190300-183877709.jpg
+
+
+======================================================================
+IMÓVEL #21
+======================================================================
+NOME DO IMÓVEL: Sobrado NOVO Condomínio Bella Vittá Jundiaí/SP
+CÓDIGO: 2615
+PREÇO: R$ 2.420.000
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 3 quartos | 4 banheiros | 2 vagas | 273 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2031/imoveis/venda-casa-em-condominio-3-quartos-jardim-celeste-jundiai-sp
+
+DESCRIÇÃO:
+- 2615 Sobrado NOVO Condomínio Bella Vittá Jundiaí/SP Sobrado NOVO Condomínio Bella Vittá Jundiaí/SP Casa de 273m², contendo 3 amplas suites, sendo uma máster com closet grande e spa, sala, cozinha, 4 banheiros, área de serviço e 4 vagas para veículos. Possui piscina, hidro, área gourmet, ar condicionado em todos os ambientes. A casa está situada no melhor terreno do condomínio, na parte mais segura e com vista preservada, o terreno é de esquina, não terá vizinho ao lado nem atrás. Condomínio Bella Vittá consiste em muita segurança e um primor no lazer. Portaria 24 horas monitorada, ronda interno, câmeras de segurança interno e perímetro externo, lazer conta com piscina adulto infantil, churrasqueira, quadra poliesportiva + quadra de tênis, academia, sala de jogos playground ao ar livre, já o show a parte e a natureza em tudo condomínio.
+
+URLS DAS FOTOS DO ÁLBUM (10 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1844140300-812767037.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1844140300-189447637.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1844140300-1690850.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1844140300-553882330.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1844140300-965325652.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1844150300-514495847.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1844150300-713481517.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1844150300-442721995.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1844150300-358910753.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1844160300-75525550.jpg
+
+
+======================================================================
+IMÓVEL #22
+======================================================================
+NOME DO IMÓVEL: APARTAMENTO RESIDENCIAL AMÉRICA DO NORTE JUNDIAÍ/SP
+CÓDIGO: 2614
+PREÇO: R$ 302.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 1 banheiros | 2 vagas | 56 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2030/imoveis/venda-apartamento-2-quartos-recanto-quarto-centenario-jundiai-sp
+
+DESCRIÇÃO:
+- 2614 APARTAMENTO RESIDENCIAL AMÉRICA DO NORTE JUNDIAÍ/SP APARTAMENTO RESIDENCIAL AMÉRICA DO NORTE JUNDIAÍ/SP Apartamento de 65m², todo planejado, vista livre contendo 2 dormitórios, sala, varanda, cozinha com cooktop e forno, banheiro, lavanderia e 1 vaga de garagem carro e moto. Duas vagas sendo uma para cada. Possue Condomínio possui, acesso para deficientes, área de lazer, câmeras de segurança,churrasqueira, guarita, playground, portaria 24 horas, salão de festas, sistema de alarme e Vigilância 24 horas. Apartamento com excelente localização, com ótima infraestrutura de comércios, escolas, supermercados e fácil acesso às principais rodovias, pronto para morar. *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (17 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1840480300-175879282.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1840480300-786129659.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1840490300-328512155.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1840490300-778966946.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1840490300-464471686.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1840500300-800055444.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1840500300-77976545.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1840500300-265093043.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1840500300-587825630.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1840500300-158249377.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1840500300-481293056.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1840510300-974282583.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1840530300-779707822.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1840530300-701474971.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1840540300-218904174.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1840540300-329105124.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1840540300-82199304.jpg
+
+
+======================================================================
+IMÓVEL #23
+======================================================================
+NOME DO IMÓVEL: Apartamento Portal das Palmeiras Jundiaí/SP
+CÓDIGO: 2613
+PREÇO: R$ 371.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 3 quartos | 1 banheiros | 2 vagas | 70 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2029/imoveis/venda-apartamento-3-quartos-jardim-shangai-jundiai-sp
+
+DESCRIÇÃO:
+Apartamento de 70 m², andar alto, sol nascente, contando com 3 quartos, sala de estar e jantar, cozinha, 1 banheiro, área de serviço, 2 vagas de garagem. Possui elevador. Estrategicamente localizadas em frente à rampa de acesso, proporcionando praticidade e segurança. Móveis Planejados: Cozinha, e banheiroCondomínio Portal das Palmeiras é ideal para quem busca conforto e entretenimento, oferece piscina, salão de festas, playground, salão de jogos, churrasqueira e quadra poliesportiva. Portaria 2…
+
+URLS DAS FOTOS DO ÁLBUM (9 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1839440300-782831402.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1839450300-232868641.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1839450300-950854660.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1839450300-421825247.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1839460300-726743119.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1839460300-54831848.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1839460300-538296610.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1839460300-104717328.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1839460300-431036114.jpg
+
+
+======================================================================
+IMÓVEL #24
+======================================================================
+NOME DO IMÓVEL: Sobrado Condomínio Kaza Jundiaí/Sp
+CÓDIGO: 2612
+PREÇO: R$ 847.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 3 quartos | 3 banheiros | 3 vagas | 106 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2028/imoveis/venda-casa-em-condominio-3-quartos-cidade-nova-jundiai-sp
+
+DESCRIÇÃO:
+- 2612 Casa em condomínio com 106m², contendo 3 dormitórios, sendo 1 suíte, varanda, sala, cozinha, 3 banheiros, área de serviço, garagem para 3 veículos, quintal lateral e aos fundos. Imóvel possui planejados na maior parte dos cômodos. Condomínio KAZA, com piscina adulto e infantil, quadras poliesportivas, playground, área para pets, local para SPA, salão de festa e jogos, academia, prainha solarium, gazebo gourmet, segurança 24h. *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (18 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1838420300-283743364.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1838420300-826901990.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1838420300-283868770.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1838420300-502974047.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1838430300-839319244.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1838430300-662976027.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1838430300-42884882.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1838430300-192510316.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1838440300-338830880.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1838440300-3312636.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1838440300-511298279.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1838440300-697963857.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1838460300-648713421.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1838460300-805698736.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1838460300-120546993.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1838460300-548722311.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1838460300-275787453.jpg
+  18. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1838470300-310417953.jpg
+
+
+======================================================================
+IMÓVEL #25
+======================================================================
+NOME DO IMÓVEL: Casa Térrea Alto Padrão Colinas de Inhandjara Itupeva/Sp
+CÓDIGO: 2611
+PREÇO: R$ 1.500.000,00
+CIDADE / LOCALIZAÇÃO: Itupeva - SP
+CARACTERÍSTICAS: 3 quartos | 6 banheiros | 2 vagas | 360 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2027/imoveis/venda-locacao-casa-em-condominio-3-quartos-colinas-de-inhandjara-itupeva-sp
+
+DESCRIÇÃO:
+- 2611 Casa Térrea Alto Padrão Colinas de Inhandjara Itupeva/Sp Casa Térrea Alto Padrão Colinas de Inhandjara Itupeva/Sp Casa térrea, de 360m², em conceito aberto, contendo 3 suítes, sendo a máster com banheira e closet, sala, varanda, cozinha, despensa, 6 banheiros, lavanderia e vaga coberta para 2 veiculos. Área gourmet com churrasqueira, piscina, aquecimento solar, jardim com lareira Armários planejados na suíte master, cozinha, copa, lavanderia e banheiros.
+
+URLS DAS FOTOS DO ÁLBUM (21 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837070300-129411320.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837070300-994813005.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837080300-828914648.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837080300-250359824.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837080300-301798565.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837090300-664833028.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837090300-555927326.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837090300-663486905.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837090300-32605671.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837090300-396336767.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837120300-795748789.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837130300-724377048.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837130300-237901844.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837130300-920364432.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837130300-779992231.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837130300-252666405.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837130300-40630526.jpg
+  18. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837150300-745758052.jpg
+  19. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837150300-781462966.jpg
+  20. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837150300-676756842.jpg
+  21. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240502T1837160300-248918934.jpg
+
+
+======================================================================
+IMÓVEL #26
+======================================================================
+NOME DO IMÓVEL: Apartamento NOVO La Vite Toscana Jundiaí/SP
+CÓDIGO: 2610
+PREÇO: R$ 380.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 1 banheiros | 1 vagas | 44 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2026/imoveis/venda-apartamento-2-quartos-ponte-de-sao-joao-jundiai-sp
+
+DESCRIÇÃO:
+Apartamento NOVO, penúltimo andar, vista livre para a avenida, sol da manhã, 02 quartos com persianas blackout, sala para 02 ambientes, varanda, cozinha com cooktop, banheiro com Ducha inox quadrada, assento sanitário soft close, lavanderia e 1 vaga.Torneiras gourmet,Tomadas ocultas por baixo da pedra.Aquecedor 15L com capacidade para torneira monocomando.Luminárias LED de sobrepor em todos os cômodosPendentes decorativos na varanda.Condomínio com lazer completo: Playground, Piscina, Quadra espo…
+
+URLS DAS FOTOS DO ÁLBUM (12 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240419T1842120300-629166804.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240419T1842120300-169039300.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240419T1842120300-304472182.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240419T1842120300-552416793.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240419T1842130300-538720046.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240419T1842130300-3260496.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240419T1842130300-152679406.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240419T1842140300-81226612.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240419T1842140300-847494355.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240419T1842140300-971821572.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240419T1842140300-627105535.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240419T1842140300-571021413.jpg
+
+
+======================================================================
+IMÓVEL #27
+======================================================================
+NOME DO IMÓVEL: Apartamento Jardim das Tulipas Jundiaí/Sp
+CÓDIGO: 2609
+PREÇO: R$ 298.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 1 banheiros | 1 vagas | 45 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2025/imoveis/venda-apartamento-2-quartos-poste-jundiai-sp
+
+DESCRIÇÃO:
+- 2609 Apartamento Jardim das Tulipas Jundiaí/Sp Apartamento Jardim das Tulipas Jundiaí/Sp Apartamento com 02 dormitórios, cozinha, sala de estar, banheiro, lavanderia e 01 vaga de garagem. Condomínio em uma região super arborizada, com portaria 24hs, sala de cinema, quadra de futsal, academia, área gourmet, salão de festa. *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (5 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240419T1840370300-926469245.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240419T1840380300-580850903.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240419T1840380300-747770283.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240419T1840390300-933181617.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240419T1840390300-877478206.jpg
+
+
+======================================================================
+IMÓVEL #28
+======================================================================
+NOME DO IMÓVEL: Apartamento Cobertura Duplex Esplêndido Vila Guarani Jundiaí/SP
+CÓDIGO: 2608
+PREÇO: R$ 1.440.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 3 quartos | 3 banheiros | 2 vagas | 175 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2024/imoveis/venda-cobertura-3-quartos-vila-guarani-jundiai-sp
+
+DESCRIÇÃO:
+Apartamento Cobertura Duplex Esplêndido Vila Guarani Jundiaí/SP Apartamento Cobertura Duplex Esplêndido Vila Guarani Jundiaí/SP Cobertura MOBILIADA, acabamento diferenciado, sendo 03 dormitórios com 01 suíte, sala com 03 ambientes, terraço, cozinha planejada, banheiro, lavabo, lavanderia. Piso superior com vista panorâmica, sol da manhã, espaço gourmet e banheiro. Área de lazer do condomínio: piscinas, salão de festas, academia, brinquedoteca, playground, salão de jogos infantil e adulto, espaço office com internet, mesa para reuniões, sauna, quiosques com churrasqueira e forno de pizza, quadra poliesportiva, Consumo de água e gás individualizados, Portaria e segurança.
+
+URLS DAS FOTOS DO ÁLBUM (31 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1922160300-259975756.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1922200300-788225308.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1922270300-751115954.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1922310300-273527541.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1922350300-899876997.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1922410300-110172956.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1922440300-213877774.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1922470300-132433301.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1922500300-677324621.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1922540300-205414977.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1923120300-359736178.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1923190300-515572896.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1923260300-291670392.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1923290300-183432926.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1923320300-975370720.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1923370300-100494124.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1923420300-14132725.jpg
+  18. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1923470300-452633669.jpg
+  19. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1923520300-299730330.jpg
+  20. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1923560300-697505660.jpg
+  21. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1924000300-357409078.jpg
+  22. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1924040300-345400417.jpg
+  23. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1924080300-913458576.jpg
+  24. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1924100300-135553787.jpg
+  25. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1924160300-296807826.jpg
+  26. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1924200300-80742895.jpg
+  27. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1924250300-571188665.jpg
+  28. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1924300300-446010704.jpg
+  29. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1924330300-442288348.jpg
+  30. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1924390300-638474301.jpg
+  31. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1924420300-996979139.jpg
+
+
+======================================================================
+IMÓVEL #29
+======================================================================
+NOME DO IMÓVEL: Apartamento Altos da Samuel Martins Jundiaí/SP
+CÓDIGO: 2607
+PREÇO: R$ 515.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 1 banheiros | 1 vagas | 53 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2023/imoveis/venda-apartamento-2-quartos-jardim-do-lago-jundiai-sp
+
+DESCRIÇÃO:
+- 2607 Apartamento Altos da Samuel Martins Jundiaí/SP Apartamento Altos da Samuel Martins Jundiaí/SP Apartamento no último andar, 02 quartos, sala para 02 ambientes, varanda, cozinha estilo amerciana com cooktop, banheiro planejado e com box, lavanderia e 01 vaga de garagem coberta. Condomínio clube, com lazer completo, salão de festas, sala de jogos, 3 espaços de churrasqueira, piscina adulto e infantil, sauna, academias interna e externa, sala de estudos, brinquedoteca, espaço pet, espaço horta, pista de skate. Localizado em uma das avenidas mais belas de Jundiaí, próximo aos principais pontos comerciais, supermercados e shopping. *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (10 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1919110300-157631699.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1919120300-118627910.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1919120300-283138931.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1919130300-15284340.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1919130300-284023287.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1919150300-591485842.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1919160300-230084169.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1919160300-513162278.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1919160300-396761401.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240418T1919160300-579297835.jpg
+
+
+======================================================================
+IMÓVEL #30
+======================================================================
+NOME DO IMÓVEL: Apartamento Reserva Mont Serrat Itupeva/SP
+CÓDIGO: 2606
+PREÇO: R$ 255.000,00
+CIDADE / LOCALIZAÇÃO: Itupeva - SP
+CARACTERÍSTICAS: 2 quartos | 1 banheiros | 1 vagas | 49 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2021/imoveis/venda-apartamento-2-quartos-chacara-recreio-santa-camila-itupeva-sp
+
+DESCRIÇÃO:
+- 2606 Apartamento Reserva Mont Serrat Itupeva/SP Apartamento Reserva Mont Serrat Itupeva/SP Apartamento 49m², 2º andar, sol da manhã, 02 quartos, sala para 02 ambientes, cozinha com armários planejados, cooktop, forno elétrico, depurador, lavanderia, banheiro com box e armário e 01 vaga de garagem descoberta. Condomínio com academia, espaço pet, playground, quadra poliesportiva, brinquedoteca, área de churrasco, salão gourmet, salão de festas, portaria 24 horas. *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (18 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2010240300-188334503.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2010240300-830992806.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2010240300-806014201.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2010240300-808711987.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2010250300-966508146.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2010250300-222849728.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2010250300-153686275.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2010250300-897531985.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2010260300-626730012.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2010260300-885064680.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2010260300-438205386.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2010260300-194357472.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2010260300-910141547.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2010260300-977733152.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2010260300-877193326.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2010270300-430605943.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2010270300-596849572.jpg
+  18. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2010270300-193919871.jpg
+
+
+======================================================================
+IMÓVEL #31
+======================================================================
+NOME DO IMÓVEL: Apartamento Condomínio Vila Bela Jundiaí/SP
+CÓDIGO: 2604
+PREÇO: R$ 1.500.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 3 banheiros | 2 vagas | 113 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2020/imoveis/venda-apartamento-2-quartos-vila-viotto-jundiai-sp
+
+DESCRIÇÃO:
+- 2604 Apartamento Condomínio Vila Bela Jundiaí/SP Apartamento Condomínio Vila Bela Jundiaí/SP Apartamento de 113m², andar alto, móveis planejados em todos os cômodos, ar condicionado, 02 suítes, sala ampliada, lareira a gás, varanda com fechamento em vidro e churrasqueira, cozinha, lavanderia, banheiro e 02 vagas de garagem Condomínio com lazer completo (academia; brinquedoteca; churrasqueira; gourmet; piscina; piscina aquecida; piscina Infantil; playground; quadra poliesportiva; salão de festas e de jogos; Portaria 24h, sistema de segurança *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (12 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2008510300-223388001.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2008510300-213596248.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2008510300-262805498.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2008510300-170979425.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2008510300-875140612.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2008520300-20917989.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2008520300-193725209.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2008520300-472336447.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2008530300-746513840.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2008530300-825911413.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2008530300-376222617.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2008530300-1625145.jpg
+
+
+======================================================================
+IMÓVEL #32
+======================================================================
+NOME DO IMÓVEL: Casa Térrea Residencial Jundiaí/SP
+CÓDIGO: 2603
+PREÇO: R$ 585.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 2 banheiros | 6 vagas | 175 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2019/imoveis/venda-locacao-casa-2-quartos-parque-residencial-jundiai-ii-jundiai-sp
+
+DESCRIÇÃO:
+- 2603 Casa NOVA, ampla, e TECNOLÓGICA, fino acabamento, Pé direito de 5 metros, 02 quartos sendo 01 suíte, banheiro social grande, sala ampla, cozinha e lavanderia e 06 vagas de garagem descoberta. Área gourmet com churrasqueira, pia, mesas e cadeiras. Espaço para fazer uma piscina ou jacuzzi. Possui 3 cameras de segurança, alarme com sensores em todas portas e janelas, tudo monitorado pelo celular A casa é tecnológica, voce pode comandar luzes, ar condicionado, alarme e tv por voz ou por celular *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (8 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2007390300-412148907.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2007390300-367401393.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2007390300-769414539.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2007390300-913491422.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2007400300-13442419.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2007400300-6170144.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2007400300-350822015.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2007410300-244822431.jpg
+
+
+======================================================================
+IMÓVEL #33
+======================================================================
+NOME DO IMÓVEL: Terreno Ibi Aram Itupeva/SP
+CÓDIGO: 2600
+PREÇO: R$ 425.000,00
+CIDADE / LOCALIZAÇÃO: Itupeva - SP
+CARACTERÍSTICAS:  quartos |  banheiros |  vagas | 404 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2017/imoveis/venda-terreno-em-condominio-ibi-aram-itupeva-sp
+
+DESCRIÇÃO:
+Condomínio com lazer completo: Piscinas, Sauna, Salão de festas e de jogos, Sala para ginástica, Vestiários, Lago com deck de madeira, Playground, Quadra de tênis, poliesportiva, Minicampo de futebol, Trilha na mata, Estação de ginástica, Quiosque com churrasqueira. Segurança: dispõe de vigilância, sistema biométrico de identificação, cabine blindada, câmeras localizadas em pontos estratégicos, viaturas de ronda, sistema de interfonia e cancelas *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (2 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2003560300-490944536.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240417T2003560300-507006916.jpg
+
+
+======================================================================
+IMÓVEL #34
+======================================================================
+NOME DO IMÓVEL: Apartamento Jardim Chácara das Flores Jundiaí/SP
+CÓDIGO: 2016
+PREÇO: R$ 520.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 3 quartos | 2 banheiros | 1 vagas | 72 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2016/imoveis/venda-apartamento-3-quartos-jardim-santa-teresa-jundiai-sp
+
+DESCRIÇÃO:
+- 2016 Apartamento Jardim Chácara das Flores Jundiaí/SP Apartamento Jardim Chácara das Flores Jundiaí/SP Apartamento em andar alto, armários planejados, 03 quartos sendo 01 suíte, sala, cozinha, banheiro com box, lavanderia e 01 vaga de garagem. Condomínio com salão de festas, salão de jogos, quadra, playground, churrasqueira e academia. Está situado melhores localização de Jundiaí, ao lado do Oba Hortifruti *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (19 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828140300-761298519.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828140300-305620548.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828150300-287881586.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828150300-839570024.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828160300-94803397.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828160300-109762171.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828160300-514350120.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828160300-965387394.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828170300-202878032.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828170300-127649295.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828170300-73520304.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828170300-452399643.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828170300-995060161.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828180300-228069510.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828180300-280719342.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828180300-787881936.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828190300-135260544.jpg
+  18. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828190300-213688835.jpg
+  19. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1828190300-175153640.jpg
+
+
+======================================================================
+IMÓVEL #35
+======================================================================
+NOME DO IMÓVEL: Terreno Plano Residencial Jundiaí/Sp
+CÓDIGO: 2015
+PREÇO: R$ 450.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS:  quartos |  banheiros |  vagas | 308 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2015/imoveis/venda-terreno-parque-residencial-jundiai-ii-jundiai-sp
+
+DESCRIÇÃO:
+Terreno planoExcelente localização na principal avenida do bairro, próximo a supermercados, farmácia, pequenos comércios e área de lazer para crianças.Aceita financiamento*Sujeito a disponibilidade e alteração de valor. Consulte!Agende sua visita!
+
+URLS DAS FOTOS DO ÁLBUM (3 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/34978.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/34979.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/34980.jpg
+
+
+======================================================================
+IMÓVEL #36
+======================================================================
+NOME DO IMÓVEL: Terreno Plano Residencial Jundiaí/Sp
+CÓDIGO: 2014
+PREÇO: R$ 225.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS:  quartos |  banheiros |  vagas | 154 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2014/imoveis/venda-terreno-parque-residencial-jundiai-ii-jundiai-sp
+
+DESCRIÇÃO:
+Terreno planoExcelente localização na principal avenida do bairro, próximo a supermercados, farmácia, pequenos comércios e área de lazer para crianças.Aceita financiamento*Sujeito a disponibilidade e alteração de valor. Consulte!Agende sua visita!
+
+URLS DAS FOTOS DO ÁLBUM (3 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1826300300-166470721.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1826310300-380528777.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240416T1826470300-481030249.jpg
+
+
+======================================================================
+IMÓVEL #37
+======================================================================
+NOME DO IMÓVEL: Apartamento Condomínio Trentino Vila Nambi Jundiaí/Sp
+CÓDIGO: 2013
+PREÇO: R$ 330.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 1 banheiros | 1 vagas | 50 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2013/imoveis/venda-apartamento-2-quartos-vila-ruy-barbosa-jundiai-sp
+
+DESCRIÇÃO:
+- 2013 Apartamento Condomínio Trentino Vila Nambi Jundiaí/Sp Apartamento Condomínio Trentino Vila Nambi Jundiaí/Sp Apartamento andar baixo, , armários planejados, 02 dormitórios, sala para 02 ambientes, varanda, cozinha estilo americana toda planejada, cooktop, banheiro com box, lavandeira e 01 vaga de garagem. Condomínio com portaria 24 horas, lazer completo com piscina adulto e infantil, academia, playground, brinquedoteca, etc. Localizado próximo à Av. Imigrantes, fácil acesso à supermercados, farmácia. *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (16 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240415T1840150300-388488446.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240415T1840150300-344594558.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240415T1840150300-249953273.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240415T1840150300-994852376.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240415T1840160300-81634264.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240415T1840160300-437115374.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240415T1840160300-273043901.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240415T1840160300-341227352.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240415T1840160300-289635223.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240415T1840160300-773578508.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240415T1840160300-832925004.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240415T1840170300-25934707.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240415T1840170300-945867316.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240415T1840170300-77095140.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240415T1840170300-555170827.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240415T1840180300-913461740.jpg
+
+
+======================================================================
+IMÓVEL #38
+======================================================================
+NOME DO IMÓVEL: Apartamento Morada dos Pássaros Jundiaí/SP
+CÓDIGO: 2593
+PREÇO: R$ 299.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 1 banheiros | 1 vagas | 54 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2010/imoveis/venda-apartamento-2-quartos-parque-residencial-jundiai-ii-jundiai-sp
+
+DESCRIÇÃO:
+- 2593 Apartamento Morada dos Pássaros Jundiaí/SP Apartamento Morada dos Pássaros Jundiaí/SP Lindo apartamento 1º andar, vista livre, sol da manhã, piso porcelanato, 02 dormitórios, sala, cozinha estilo americano armário planejado, bar suspenso, banheiro com box articulado e gabinete, lavanderia e 01 vaga de garagem coberta. Condomínio com portaria, elevador e playground. Bairro com posto de saúde, UPA, creche, escolas municipais, estaduais e particulares, padarias, mercados, açougues, farmácias, região que mais cresce em Jundiaí, 4 linhas de ônibus na porta. *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (15 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240411T1739540300-514159614.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240411T1739550300-204234222.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240411T1739550300-177377416.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240411T1739550300-448685935.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240411T1739550300-229152608.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240411T1739560300-550577137.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240411T1739560300-476046898.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240411T1739570300-100359908.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240411T1739570300-85272010.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240411T1739570300-993842238.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240411T1739570300-142919637.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240411T1739570300-277680352.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240411T1739580300-17066408.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240411T1739580300-921201308.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240411T1740010300-267468652.jpg
+
+
+======================================================================
+IMÓVEL #39
+======================================================================
+NOME DO IMÓVEL: Apartamento Morada dos Pássaros Jundiaí/SP
+CÓDIGO: 2592
+PREÇO: R$ 280.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 1 banheiros | 1 vagas | 54 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2009/imoveis/venda-apartamento-2-quartos-parque-residencial-jundiai-ii-jundiai-sp
+
+DESCRIÇÃO:
+- 2592 Apartamento Morada dos Pássaros Jundiaí/SP Apartamento Morada dos Pássaros Jundiaí/SP Lindo apartamento 1º andar, piso laminado, teto em gesso e iluminação embutida, 02 dormitórios, sala, cozinha estilo americano armário planejado, banheiro com box de vidro e gabinete, lavanderia e 01 vaga de garagem coberta. Condomínio com portaria, elevador e playground. Bairro com posto de saúde, UPA, creche, escolas municipais, estaduais e particulares, padarias, mercados, açougues, farmácias, região que mais cresce em Jundiaí, 4 linhas de ônibus na porta. *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (18 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1920550300-435238869.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1920550300-334350493.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1920550300-747720185.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1920560300-155087567.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1920560300-938638975.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1920560300-442505557.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1920560300-408807149.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1920570300-554822159.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1920570300-767993347.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1920570300-12029683.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1920570300-906076328.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1920570300-929469233.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1920570300-83264366.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1920580300-12842058.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1921000300-402671748.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1921000300-511963714.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1921000300-11000145.jpg
+  18. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1921000300-880339906.jpg
+
+
+======================================================================
+IMÓVEL #40
+======================================================================
+NOME DO IMÓVEL: Apartamento Condomínio Vista Park Jundiaí/SP
+CÓDIGO: 2591
+PREÇO: R$ 357.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 1 banheiros | 1 vagas | 49 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2008/imoveis/venda-apartamento-2-quartos-vila-nambi-jundiai-sp
+
+DESCRIÇÃO:
+- 2591 Apartamento Condomínio Vista Park Jundiaí/SP Apartamento Condomínio Vista Park Jundiaí/SP Apartamento desocupado, 5º andar, sol da manhã, 2 quartos com armários, sala com mesa jantar, painel TV, varanda, cozinha estilo americana com armários, cooktop, forno elétrico, bancada granito São Gabriel, balcão, lavanderia, banheiro com armário, cuba sobrepor e torneira tipo bica, aquec. a gás, e 01 vaga de garagem coberta. Condomínio fechado, Elevador, Segurança 24h, Portaria, Permitido animais, Academia, Piscina, Salão de festas, playgraund, área gourmet, brinquedoteca e quadras esportivas. O condomínio tem a presença de uma feira de horti fruti, food truck e muito mais, toda a semana em uma área privada do condomínio.
+
+URLS DAS FOTOS DO ÁLBUM (15 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1919410300-338097694.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1919410300-883191876.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1919420300-398851493.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1919420300-540997632.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1919420300-89842675.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1919420300-610395552.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1919420300-703240305.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1919430300-192470682.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1919430300-795687713.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1919430300-774478226.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1919430300-436493562.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1919440300-964989588.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1919440300-565693979.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1919440300-179330980.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T1919440300-10325045.jpg
+
+
+======================================================================
+IMÓVEL #41
+======================================================================
+NOME DO IMÓVEL: APARTAMENTO 113m² - HORIZONTES SERRA DO JAPI - JUNDIAÍ/SP
+CÓDIGO: 2007
+PREÇO: R$ 954.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 3 quartos | 3 banheiros | 2 vagas | 113 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2007/imoveis/venda-apartamento-3-quartos-jacare-jundiai-sp
+
+DESCRIÇÃO:
+- 2007 APARTAMENTO 113m² - HORIZONTES SERRA DO JAPI - JUNDIAÍ/SP APARTAMENTO 113m² - HORIZONTES SERRA DO JAPI - JUNDIAÍ/SP Apartamento 113m², andar baixo, em excelente estado, repleto de armários, 3 quartos sendo 1 suíte e closet, sala estendida, sacada fechada com vidros e persianas, cozinha ampla, 3 banheiros, área de serviço e 2 vagas de garagem coberta. Condomínio com lazer completo, piscina, quadra poliesportiva, academia, salão de festas, salão de jogos, salão de artes, churrasqueiras, playground, brinquedoteca, Spa ofurô e sala de reuniões. Portaria com controle de acesso e segurança 24 horas *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (18 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T0557040300-983256255.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T0557040300-583708539.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T0557040300-832313029.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T0557050300-18805894.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T0557050300-261362979.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T0557050300-391979949.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T0557060300-920212842.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T0557060300-47564449.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T0557060300-859717159.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T0557060300-889181400.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T0557060300-895746810.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T0557070300-937598106.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T0557070300-159251123.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T0557070300-568142330.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T0557070300-898811385.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T0557070300-434117806.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T0557070300-733780170.jpg
+  18. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240408T0557100300-658960997.jpg
+
+
+======================================================================
+IMÓVEL #42
+======================================================================
+NOME DO IMÓVEL: Casa Térrea Bairro Residencial Tosi Itupeva/Sp
+CÓDIGO: 2589
+PREÇO: R$ 825.000,00
+CIDADE / LOCALIZAÇÃO: Itupeva - SP
+CARACTERÍSTICAS: 3 quartos | 3 banheiros | 2 vagas | 148.34 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2006/imoveis/venda-casa-3-quartos-residencial-jardim-perolla-ii-itupeva-sp
+
+DESCRIÇÃO:
+- 2589 Casa Térrea Bairro Residencial Tosi Itupeva/Sp Casa Térrea Bairro Residencial Tosi Itupeva/Sp Casa térrea, 3 quartos sendo 1 suíte com closet, sala para 2 ambientes, cozinha estilo americana, lavanderia, banheiro, 2 vagas de garagem coberta, portão. Área gourmet com churrasqueira, quintal na frente e fundos, corredor bilateral, *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (20 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014110300-41009734.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014110300-259819917.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014110300-53255114.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014120300-364069352.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014120300-85065755.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014120300-187239457.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014120300-29859810.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014120300-506479224.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014120300-812551539.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014130300-633577818.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014130300-499176748.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014130300-240615950.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014130300-779915157.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014130300-543155485.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014130300-82848710.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014140300-96901480.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014140300-149173281.jpg
+  18. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014160300-571547470.jpg
+  19. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014160300-736251001.jpg
+  20. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2014160300-402442371.jpg
+
+
+======================================================================
+IMÓVEL #43
+======================================================================
+NOME DO IMÓVEL: Apartamento Bellaqua Retiro Jundiaí/Sp
+CÓDIGO: 2588
+PREÇO: R$ 957.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 3 quartos | 2 banheiros | 2 vagas | 90 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2005/imoveis/venda-apartamento-3-quartos-recanto-quarto-centenario-jundiai-sp
+
+DESCRIÇÃO:
+Apartamento andar mediano, 3 quartos sendo 1 suíte com varanda, sala para 2 ambientes, varanda gourmet, vista livre para o bairro, cozinha estilo americana, banheiro, lavanderia e 02 vagas de garagem.Previsão de entrega 06/24*Fotos do decoradoCondomínio conta com lazer completo (Academias, Beach tennis, Brinquedoteca, Churrasqueiras,Jogos, Mirante, Pet place, Pilates, Piscinas, Playground, Quadra e Redário.Não aceita permuta*Sujeito a disponibilidade e alteração de valor. Consulte!Agende sua vis…
+
+URLS DAS FOTOS DO ÁLBUM (21 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011500300-246745596.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011500300-51816188.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011500300-263632470.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011510300-678653585.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011520300-202023014.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011520300-543980847.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011520300-321993938.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011520300-484772640.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011520300-358753140.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011530300-481121107.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011530300-720520926.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011530300-952513599.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011530300-892409765.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011530300-36217347.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011530300-128443695.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011540300-639959758.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011540300-777629408.jpg
+  18. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011540300-148768337.jpg
+  19. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011540300-805324577.jpg
+  20. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011560300-564017948.jpg
+  21. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2011560300-746243940.jpg
+
+
+======================================================================
+IMÓVEL #44
+======================================================================
+NOME DO IMÓVEL: CASA TÉRREA JARDIM VALE VERDE JUNDIAÍ/SP
+CÓDIGO: 2587
+PREÇO: R$ 475.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 1 banheiros | 2 vagas | 67.44 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2004/imoveis/venda-casa-2-quartos-jardim-vale-verde-jundiai-sp
+
+DESCRIÇÃO:
+Casa térrea, com 67m², contendo 2 quartos, sala com teto em gesso, cozinha estilo americana, banheiro, lavanderia, área gourmet e 2 vagas de garagem.Possui móveis planejados em todos os cômodos, exceto área gourmet, piso na área externa e portão automático.Valor de Venda: R$ 475.000,00Aceita Financiamento e FGTSNão aceita permuta*Sujeito a disponibilidade e alteração de valor. Consulte!Agende sua visita!
+
+URLS DAS FOTOS DO ÁLBUM (15 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2010280300-547817571.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2010280300-804176138.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2010280300-662068595.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2010280300-965826700.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2010290300-652932403.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2010290300-838398162.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2010290300-545014737.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2010290300-139587819.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2010300300-447826607.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2010300300-573085400.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2010300300-984288425.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2010300300-235631655.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2010300300-175963035.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2010310300-683264107.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2010330300-509166719.jpg
+
+
+======================================================================
+IMÓVEL #45
+======================================================================
+NOME DO IMÓVEL: Apartamento Condomínio Dona Isaura Jardim do Lago Jundiaí/Sp
+CÓDIGO: 2586
+PREÇO: R$ 308.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 2 quartos | 1 banheiros | 2 vagas | 67 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2003/imoveis/venda-apartamento-2-quartos-jardim-do-lago-jundiai-sp
+
+DESCRIÇÃO:
+- 2586 Apartamento Condomínio Dona Isaura Jardim do Lago Jundiaí/Sp Apartamento Condomínio Dona Isaura Jardim do Lago Jundiaí/Sp Apartamento de 67m², em andar mediano, 2 dormitórios, sala, cozinha, banheiro, área de serviço e 2 vagas de garagem. *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (10 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2008500300-207680545.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2008500300-191732561.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2008500300-612353873.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2008500300-363176101.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2008500300-91351848.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2008510300-703438878.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2008510300-176740355.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2008510300-992316652.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2008520300-461794454.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2008520300-128744324.jpg
+
+
+======================================================================
+IMÓVEL #46
+======================================================================
+NOME DO IMÓVEL: Terreno Plano Condomínio Bosques de Corrupira Jundiaí/SP
+CÓDIGO: 2584
+PREÇO: R$ 660.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS:  quartos |  banheiros |  vagas | 1000 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2001/imoveis/venda-area-jardim-celeste-jundiai-sp
+
+DESCRIÇÃO:
+- 2584 Terreno Plano Condomínio Bosques de Corrupira Jundiaí/SP Terreno Plano Condomínio Bosques de Corrupira Jundiaí/SP Terreno 100% plano, 1000m² (20x50), no condomínio fechado Bosque do Corrupira *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (1 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2004310300-934886012.jpg
+
+
+======================================================================
+IMÓVEL #47
+======================================================================
+NOME DO IMÓVEL: Casa Residencial Jardim Morumbi Jundiaí/SP
+CÓDIGO: 2583
+PREÇO: R$ 630.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 3 quartos | 3 banheiros | 2 vagas | 129 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/2000/imoveis/venda-casa-3-quartos-jardim-morumbi-jundiai-sp
+
+DESCRIÇÃO:
+- 2583 Casa Residencial Jardim Morumbi Jundiaí/SP Casa Residencial Jardim Morumbi Jundiaí/SP Casa sobrado, sala para 02 ambientes, lavado, cozinha e lavanderia planejada, garagem para 02 carros, depósito externo, No andar superior, 03 quartos com armários embutidos, sendo 01 suíte e um banheiro social. Ampla varanda por porta balcão e acesso para dois quartos. *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (25 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003290300-84834616.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003290300-605892751.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003290300-840848250.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003290300-814355447.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003300300-549666709.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003300300-837419456.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003300300-655316710.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003300300-148801964.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003300300-689859652.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003300300-373213981.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003320300-988377103.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003320300-604336169.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003320300-791296682.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003320300-178965628.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003320300-111036299.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003330300-689206780.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003330300-923004419.jpg
+  18. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003330300-864263595.jpg
+  19. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003330300-780204531.jpg
+  20. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003330300-214592359.jpg
+  21. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003350300-846189876.jpg
+  22. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003350300-900689607.jpg
+  23. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003350300-578046880.jpg
+  24. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003350300-353430174.jpg
+  25. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2003350300-938632873.jpg
+
+
+======================================================================
+IMÓVEL #48
+======================================================================
+NOME DO IMÓVEL: Sobrado Chácara das Palmeiras Imperiais Medeiros Jundiaí/SP
+CÓDIGO: 2582
+PREÇO: R$ 1.060.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 3 quartos | 4 banheiros | 2 vagas | 183 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/1999/imoveis/venda-casa-3-quartos-chacaras-saudaveis-e-encantadoras-jundiai-sp
+
+DESCRIÇÃO:
+- 2582 Sobrado Chácara das Palmeiras Imperiais Medeiros Jundiaí/SP Sobrado Chácara das Palmeiras Imperiais Medeiros Jundiaí/SP Casa estilo sobrado, 03 quartos (sendo 01 suíte), cozinha, lavanderia, 04 banheiros (03 com chuveiro e 01 lavabo), 04 vagas de garagem. Terreno de 200m² sendo 183m² de área construída Condomínio fechado com infraestrutura completa, portaria e ronda, lazer integrado, clube completo com piscinas, salão de festas, playground, quadras de tênis, quadra poliesportiva, campo futebol, academia, bosque. Localizado no bairro do Medeiros, zona oeste de Jundiaí, é conhecido pela tranquilidade e pelo contato com a natureza e vista para a Serra do Japi, centro de Jundiaí, rodovias Bandeirantes e Anhanguera. Estuda permuta por apartamento no Chácara Primavera, Eloy Chaves.
+
+URLS DAS FOTOS DO ÁLBUM (19 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000150300-765617617.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000160300-602434534.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000160300-907791579.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000160300-23317393.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000170300-660769733.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000170300-952523276.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000170300-225565957.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000170300-294710697.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000170300-268125321.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000170300-171802300.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000180300-159509812.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000180300-161266705.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000180300-548715062.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000180300-658504851.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000180300-492868109.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000180300-326084319.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000180300-177054048.jpg
+  18. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000190300-678626040.jpg
+  19. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T2000190300-764525088.jpg
+
+
+======================================================================
+IMÓVEL #49
+======================================================================
+NOME DO IMÓVEL: Tereno Condomínio Residencial Villagio Azzure Itupeva/SP
+CÓDIGO: 2581
+PREÇO: R$ 305.000,00
+CIDADE / LOCALIZAÇÃO: Itupeva - SP
+CARACTERÍSTICAS:  quartos |  banheiros |  vagas | 405 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/1998/imoveis/venda-terreno-em-condominio-cafezal-7-itupeva-sp
+
+DESCRIÇÃO:
+- 2581 Tereno Condomínio Residencial Villagio Azzure Itupeva/SP Tereno Condomínio Residencial Villagio Azzure Itupeva/SP Condomínio com lindos lagos para pesca esportiva, campos de futebol gramado e fechado, quadra poliesportiva fechada, playground ao ar livre, academia coberta, ducha pós academia, piscina com borda infinita, enorme salão de festas, churrasqueiras com espaço gourmet, espaço para caminhadas ao ar livre, belíssima mata ciliar, nascentes, bosque, belíssima vista para a serra do japy, magnifica vista para o pôr do sol, portaria com segurança, ambiente super agradável Um dos mais altos e excelentes lotes do condomínio com medidas de 12 X 32,08 constando 385m2 *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (5 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T1954210300-148598652.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T1954220300-670190658.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T1954230300-488201493.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T1954230300-688443590.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240405T1954230300-484808170.jpg
+
+
+======================================================================
+IMÓVEL #50
+======================================================================
+NOME DO IMÓVEL: Apartamento Cobertura Spazio Jaraguá Jundiaí/Sp
+CÓDIGO: 2558
+PREÇO: R$ 450.000,00
+CIDADE / LOCALIZAÇÃO: Jundiaí - SP
+CARACTERÍSTICAS: 3 quartos | 2 banheiros | 1 vagas | 98 m²
+URL DO ANÚNCIO: https://www.andrebrasileiroimoveis.com.br/1997/imoveis/venda-cobertura-3-quartos-vila-garcia-jundiai-sp
+
+DESCRIÇÃO:
+- 2558 Apartamento Cobertura Spazio Jaraguá Jundiaí/Sp Apartamento Cobertura Spazio Jaraguá Jundiaí/Sp Cobertura duplex, piso laminado, com 03 dormitórios sendo 01 no 2º piso, móveis embutidos, sala, cozinha estilo americana com armários planejados, cooktop, banheiro, lavanderia e 01 vaga de garagem coberta. Condomínio com portaria 24 horas, salão de festas, churrasqueira, quadra e playground. Excelente localização na Rua Cica, ao lado do Boa Supermercados. Próximo à farmácias, colégios. Fácil acesso à Rod. Anhanguera. Estuda permuta por chácara ou casa com quintal amplo *Sujeito a disponibilidade e alteração de valor. Consulte!
+
+URLS DAS FOTOS DO ÁLBUM (21 imagens):
+  1. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856140300-399947592.jpg
+  2. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856140300-507915722.jpg
+  3. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856150300-260908443.jpg
+  4. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856150300-298000759.jpg
+  5. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856150300-38841132.jpg
+  6. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856150300-52480494.jpg
+  7. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856160300-922693481.jpg
+  8. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856160300-797920845.jpg
+  9. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856160300-117440134.jpg
+  10. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856160300-882126594.jpg
+  11. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856160300-845008511.jpg
+  12. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856170300-324725440.jpg
+  13. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856170300-481090181.jpg
+  14. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856170300-695261551.jpg
+  15. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856170300-334885076.jpg
+  16. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856180300-652674707.jpg
+  17. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856180300-288171260.jpg
+  18. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856180300-122298592.jpg
+  19. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856180300-486074349.jpg
+  20. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856210300-793827851.jpg
+  21. https://www.andrebrasileiroimoveis.com.br/admin/imovel/20240401T1856210300-795004307.jpg
+

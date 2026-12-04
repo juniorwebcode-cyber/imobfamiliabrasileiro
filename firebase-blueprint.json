@@ -1,0 +1,307 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator registry entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Publicly visible institutional brand configuration and SEO settings (no private secrets).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "brandName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "instagramHandle": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "tagline": { "type": "string", "maxLength": 180 },
+        "bioSummary": { "type": "string", "maxLength": 600 },
+        "whatsappNumber": { "type": "string", "maxLength": 32 },
+        "whatsappUrl": { "type": "string", "maxLength": 240 },
+        "contactEmail": { "type": "string", "maxLength": 180 },
+        "creci": { "type": "string", "maxLength": 48 },
+        "region": { "type": "string", "maxLength": 120 },
+        "heroTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "heroSubtitle": { "type": "string", "maxLength": 400 },
+        "heroImageUrl": { "type": "string", "maxLength": 500 },
+        "primaryColor": { "type": "string", "maxLength": 16, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "accentColor": { "type": "string", "maxLength": 16, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 240 },
+        "lgpdNotice": { "type": "string", "maxLength": 600 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "brandName", "instagramHandle", "heroTitle", "updatedAt"]
+    },
+    "InstagramAuditItem": {
+      "title": "InstagramAuditItem",
+      "description": "Profile audit entry classifying verified vs unconfirmed vs unavailable Instagram attributes.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["CONFIRMADO", "NAO_CONFIRMADO", "NAO_DISPONIVEL"] },
+        "value": { "type": "string", "maxLength": 400 },
+        "source": { "type": "string", "maxLength": 160 },
+        "publicVisible": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "label", "status", "publicVisible", "updatedAt"]
+    },
+    "InstagramMediaItem": {
+      "title": "InstagramMediaItem",
+      "description": "Official Instagram publication imported exclusively via authorized Meta Graph API.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "igId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mediaType": { "type": "string", "enum": ["IMAGE", "VIDEO", "CAROUSEL_ALBUM", "REEL", "UNAVAILABLE"] },
+        "mediaUrl": { "type": "string", "maxLength": 1000 },
+        "thumbnailUrl": { "type": "string", "maxLength": 1000 },
+        "permalink": { "type": "string", "maxLength": 500 },
+        "caption": { "type": "string", "maxLength": 2500 },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "username": { "type": "string", "maxLength": 64 },
+        "childrenUrls": { "type": "array", "description": "Up to 10 secondary carousel media URLs from Meta API." },
+        "featured": { "type": "boolean" },
+        "visible": { "type": "boolean" },
+        "origin": { "type": "string", "enum": ["instagram_imported"] },
+        "importedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "igId", "mediaType", "permalink", "featured", "visible", "origin", "importedAt", "updatedAt"]
+    },
+    "InstagramSyncLog": {
+      "title": "InstagramSyncLog",
+      "description": "Admin-only log of official Meta Graph API sync executions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["success", "partial", "error", "disconnected"] },
+        "importedCount": { "type": "integer" },
+        "updatedCount": { "type": "integer" },
+        "skippedCount": { "type": "integer" },
+        "errorMessage": { "type": "string", "maxLength": 500 },
+        "triggeredBy": { "type": "string", "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "status", "importedCount", "updatedCount", "skippedCount", "createdAt"]
+    },
+    "SocialAccount": {
+      "title": "SocialAccount",
+      "description": "Non-secret Meta/Instagram connection status metadata (secrets stay strictly on backend).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "platform": { "type": "string", "enum": ["instagram"] },
+        "username": { "type": "string", "maxLength": 64 },
+        "igAccountId": { "type": "string", "maxLength": 128 },
+        "connectionState": { "type": "string", "enum": ["disconnected", "connected", "token_expired", "permission_error", "rate_limited", "auth_error"] },
+        "permissions": { "type": "array", "description": "Granted Meta OAuth scopes (max 12)." },
+        "tokenExpiresAt": { "type": "string", "maxLength": 64 },
+        "lastSyncAt": { "type": "string", "maxLength": 64 },
+        "lastError": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "platform", "connectionState", "updatedAt"]
+    },
+    "PropertyListing": {
+      "title": "PropertyListing",
+      "description": "Real estate opportunity registered or curated by the brokerage admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "maxLength": 32 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "neighborhood": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 80 },
+        "propertyType": {
+          "type": "string",
+          "enum": ["casa_condominio", "casa_terrea", "terreno", "sobrado", "apartamento", "chacara", "comercial", "outro"]
+        },
+        "priceLabel": { "type": "string", "maxLength": 80 },
+        "areaLabel": { "type": "string", "maxLength": 60 },
+        "bedrooms": { "type": "string", "maxLength": 16 },
+        "bathrooms": { "type": "string", "maxLength": 16 },
+        "parking": { "type": "string", "maxLength": 16 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "highlights": { "type": "array", "description": "Up to 8 verified property highlights." },
+        "imageUrl": { "type": "string", "maxLength": 800 },
+        "miniImageUrl": { "type": "string", "maxLength": 800 },
+        "galleryUrls": { "type": "array", "description": "Up to 80 full-resolution album photograph URLs." },
+        "videoUrl": { "type": "string", "maxLength": 800 },
+        "permalink": { "type": "string", "maxLength": 500 },
+        "origin": { "type": "string", "enum": ["manual", "instagram_imported", "institutional", "team", "ai_assisted"] },
+        "approved": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "city", "propertyType", "origin", "approved", "published", "featured", "createdAt", "updatedAt"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Confirmed brokerage service offered by Família Brasileiro Imóveis.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "summary": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "region": { "type": "string", "maxLength": 120 },
+        "orderIndex": { "type": "integer" },
+        "origin": { "type": "string", "enum": ["manual", "institutional", "team", "ai_assisted"] },
+        "approved": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "summary", "orderIndex", "origin", "approved", "published", "updatedAt"]
+    },
+    "GalleryAsset": {
+      "title": "GalleryAsset",
+      "description": "Own media asset uploaded via Vercel Blob or authorized source.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 60 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "url": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "originalName": { "type": "string", "maxLength": 200 },
+        "origin": { "type": "string", "enum": ["manual", "institutional", "team", "vercel_blob"] },
+        "uploadedBy": { "type": "string", "maxLength": 180 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "mediaType", "url", "origin", "published", "createdAt"]
+    },
+    "TestimonialItem": {
+      "title": "TestimonialItem",
+      "description": "Client testimonial explicitly authorized for publication.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "contextLabel": { "type": "string", "maxLength": 120 },
+        "quote": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "authorized": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "origin": { "type": "string", "enum": ["manual", "team"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorName", "quote", "authorized", "published", "origin", "createdAt"]
+    },
+    "LeadSubmission": {
+      "title": "LeadSubmission",
+      "description": "Visitor inquiry with explicit LGPD consent (admin-only read/update).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 32 },
+        "email": { "type": "string", "maxLength": 180 },
+        "interest": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 1200 },
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "lgpdConsent": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["new", "contacted", "qualified", "archived"] },
+        "origin": { "type": "string", "enum": ["public_form", "whatsapp_intent"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "phone", "interest", "lgpdConsent", "status", "origin", "createdAt"]
+    },
+    "AiDraftItem": {
+      "title": "AiDraftItem",
+      "description": "AI-assisted institutional or SEO draft awaiting administrative approval.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["institutional_text", "seo_meta", "service_description", "campaign_draft"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "content": { "type": "string", "minLength": 5, "maxLength": 2500 },
+        "origin": { "type": "string", "enum": ["ai_assisted"] },
+        "status": { "type": "string", "enum": ["pending_approval", "approved", "rejected"] },
+        "createdBy": { "type": "string", "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "targetType", "title", "content", "origin", "status", "createdAt"]
+    },
+    "AuditLogEntry": {
+      "title": "AuditLogEntry",
+      "description": "Administrative action audit log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "targetCollection": { "type": "string", "maxLength": 64 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 180 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "action", "targetCollection", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role directory (admin-only)."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public brand, visual, SEO, and LGPD settings."
+    },
+    "/instagramAudit/{auditId}": {
+      "schema": { "$ref": "#/entities/InstagramAuditItem" },
+      "description": "Verified Instagram profile audit items."
+    },
+    "/instagramMedia/{mediaId}": {
+      "schema": { "$ref": "#/entities/InstagramMediaItem" },
+      "description": "Official Instagram media imported via Meta Graph API."
+    },
+    "/instagramSyncLogs/{logId}": {
+      "schema": { "$ref": "#/entities/InstagramSyncLog" },
+      "description": "Instagram sync run history and error diagnostics (admin-only)."
+    },
+    "/socialAccounts/{accountId}": {
+      "schema": { "$ref": "#/entities/SocialAccount" },
+      "description": "Non-secret Meta connection metadata (admin-only)."
+    },
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/PropertyListing" },
+      "description": "Curated real estate listings and opportunities."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Brokerage service offerings."
+    },
+    "/galleries/{galleryId}": {
+      "schema": { "$ref": "#/entities/GalleryAsset" },
+      "description": "Own gallery photos and videos hosted via Vercel Blob or verified paths."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/TestimonialItem" },
+      "description": "Authorized client testimonials."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/LeadSubmission" },
+      "description": "Visitor contact submissions (public create with LGPD consent, admin-only read)."
+    },
+    "/aiDrafts/{draftId}": {
+      "schema": { "$ref": "#/entities/AiDraftItem" },
+      "description": "AI-generated drafts awaiting admin approval (admin-only)."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLogEntry" },
+      "description": "Administrative audit trail (admin-only)."
+    }
+  }
+}
